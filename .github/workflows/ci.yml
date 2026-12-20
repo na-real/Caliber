@@ -159,3 +159,48 @@ jobs:
           severity: "HIGH,CRITICAL"
           ignore-unfixed: true
           exit-code: "1"
+
+  postgres-integration:
+    name: PostgreSQL 16 Tenancy & RLS Integration Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: caliber_migrator
+          POSTGRES_PASSWORD: ci_ephemeral_migrator_pw
+          POSTGRES_DB: caliber_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install psycopg client
+        run: python -m pip install --upgrade pip "psycopg[binary]>=3.2,<4"
+
+      - name: Apply migrations and configure ephemeral runtime role
+        env:
+          PGPASSWORD: ci_ephemeral_migrator_pw
+        run: |
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -f sql/migrations/001_auth_and_tenancy.up.sql
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -f sql/migrations/002_rls_and_roles.up.sql
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -c "ALTER ROLE caliber_app WITH LOGIN PASSWORD 'ci_ephemeral_app_pw';"
+
+      - name: Run PostgreSQL RLS & tenancy integration suite
+        env:
+          CALIBER_TEST_ADMIN_URL: postgresql://caliber_migrator:ci_ephemeral_migrator_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_APP_URL: postgresql://caliber_app:ci_ephemeral_app_pw@127.0.0.1:5432/caliber_test
+        run: python -m unittest tests.test_postgres_tenancy -v
