@@ -787,14 +787,14 @@ BEGIN
         RAISE EXCEPTION 'Session expiration must be in the future and at most 7 days' USING ERRCODE = '22023';
     END IF;
 
-    UPDATE public.pending_auth_proofs
+    UPDATE public.pending_auth_proofs AS p
     SET consumed_at = v_now
-    WHERE proof_hash = p_proof_hash
-      AND action = 'login'
-      AND session_id IS NULL
-      AND consumed_at IS NULL
-      AND expires_at > v_now
-    RETURNING user_id INTO v_user_id;
+    WHERE p.proof_hash = p_proof_hash
+      AND p.action = 'login'
+      AND p.session_id IS NULL
+      AND p.consumed_at IS NULL
+      AND p.expires_at > v_now
+    RETURNING p.user_id INTO v_user_id;
 
     IF v_user_id IS NULL THEN
         RETURN;
@@ -812,15 +812,15 @@ BEGIN
         IF pg_catalog.octet_length(p_revoke_token_hash) <> 32 THEN
             RAISE EXCEPTION 'Revoke token hash must be 32 bytes' USING ERRCODE = '22023';
         END IF;
-        UPDATE public.sessions
+        UPDATE public.sessions AS s
         SET revoked_at = v_now
-        WHERE token_hash = p_revoke_token_hash AND revoked_at IS NULL;
+        WHERE s.token_hash = p_revoke_token_hash AND s.revoked_at IS NULL;
     END IF;
 
     RETURN QUERY
-    INSERT INTO public.sessions (token_hash, user_id, csrf_version, expires_at, ip_hash, user_agent)
+    INSERT INTO public.sessions AS s (token_hash, user_id, csrf_version, expires_at, ip_hash, user_agent)
     VALUES (p_token_hash, v_user_id, 1, p_expires_at, p_ip_hash, p_user_agent)
-    RETURNING id, public.sessions.csrf_version;
+    RETURNING s.id, s.csrf_version;
 END;
 $$;
 
@@ -1301,7 +1301,7 @@ BEGIN
     END IF;
 
     -- Exponential backoff (30s * 2^(attempts-1), capped at 3600s) + jitter (0..15s)
-    v_delay_secs := pg_catalog.least(3600, 30 * (pg_catalog.power(2, pg_catalog.greatest(v_attempts - 1, 0))::INTEGER))
+    v_delay_secs := LEAST(3600, 30 * (pg_catalog.power(2, GREATEST(v_attempts - 1, 0))::INTEGER))
                     + pg_catalog.floor(pg_catalog.random() * 15)::INTEGER;
 
     UPDATE public.auth_outbox
