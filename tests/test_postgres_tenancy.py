@@ -78,16 +78,9 @@ class PostgresTenancyIntegrationTests(unittest.TestCase):
         cls.admin_conn = psycopg.connect(ADMIN_URL, autocommit=False)
         cls.app_conn = psycopg.connect(APP_URL, autocommit=False)
 
-        # Ensure clean test slate using migrations
+        # Create fresh isolated test users without deleting immutable audit_logs
         with cls.admin_conn.transaction():
             with cls.admin_conn.cursor() as cur:
-                cur.execute("DELETE FROM audit_logs")
-                cur.execute("DELETE FROM user_experiments")
-                cur.execute("DELETE FROM user_datasets")
-                cur.execute("DELETE FROM one_time_tokens")
-                cur.execute("DELETE FROM sessions")
-                cur.execute("DELETE FROM users")
-
                 cls.user_a = uuid.uuid4()
                 cls.user_b = uuid.uuid4()
                 cur.execute(
@@ -218,7 +211,7 @@ class PostgresTenancyIntegrationTests(unittest.TestCase):
                     cur.execute("DROP TABLE user_datasets")
 
     def test_sessions_and_tokens_are_tenant_isolated(self) -> None:
-        token_hash = hashlib.sha256(b"opaque-session-token-a").digest()
+        token_hash = hashlib.sha256(uuid.uuid4().bytes).digest()
         expires = datetime.now(timezone.utc) + timedelta(hours=1)
         with tenant_transaction(self.app_conn, self.user_a) as cur:
             cur.execute(
