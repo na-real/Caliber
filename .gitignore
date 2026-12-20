@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Node / Web
+web/node_modules/
+web/dist/
+web/.vite/
+npm-debug.log*
+
+# Generated local artifacts (DB can be rebuilt via python/run_pipeline.py)
+# We keep bi_exports/ and web/src/data/analytics.json committed so the dashboard
+# and Tableau/Power BI workbooks run immediately after cloning.
+data/raw/*.csv
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
