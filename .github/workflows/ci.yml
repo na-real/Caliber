@@ -208,3 +208,34 @@ jobs:
           CALIBER_TEST_ADMIN_URL: postgresql://caliber_migrator:ci_ephemeral_migrator_pw@127.0.0.1:5432/caliber_test
           CALIBER_TEST_APP_URL: postgresql://caliber_app:ci_ephemeral_app_pw@127.0.0.1:5432/caliber_test
         run: python -m unittest tests.test_postgres_tenancy -v
+
+      - name: Apply Migration 003 and configure ephemeral Stage 4A runtime roles
+        env:
+          PGPASSWORD: ci_ephemeral_migrator_pw
+        run: |
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -f sql/migrations/003_auth_hardening.up.sql
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -c "ALTER ROLE caliber_runtime WITH LOGIN PASSWORD 'ci_ephemeral_runtime_pw';"
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -c "ALTER ROLE caliber_verifier_runtime WITH LOGIN PASSWORD 'ci_ephemeral_verifier_pw';"
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -c "ALTER ROLE caliber_session_runtime WITH LOGIN PASSWORD 'ci_ephemeral_session_pw';"
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -c "ALTER ROLE caliber_mailer_runtime WITH LOGIN PASSWORD 'ci_ephemeral_mailer_pw';"
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -c "ALTER ROLE caliber_maintenance_runtime WITH LOGIN PASSWORD 'ci_ephemeral_maint_pw';"
+
+      - name: Run Stage 4A auth hardening integration suite
+        env:
+          CALIBER_TEST_ADMIN_URL: postgresql://caliber_migrator:ci_ephemeral_migrator_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_RUNTIME_URL: postgresql://caliber_runtime:ci_ephemeral_runtime_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_VERIFIER_URL: postgresql://caliber_verifier_runtime:ci_ephemeral_verifier_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_SESSION_URL: postgresql://caliber_session_runtime:ci_ephemeral_session_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_MAILER_URL: postgresql://caliber_mailer_runtime:ci_ephemeral_mailer_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_MAINT_URL: postgresql://caliber_maintenance_runtime:ci_ephemeral_maint_pw@127.0.0.1:5432/caliber_test
+        run: python -m unittest tests.test_postgres_auth_hardening -v
+
+      - name: Test Migration 003 rollback and Phase 3 suite
+        env:
+          PGPASSWORD: ci_ephemeral_migrator_pw
+          CALIBER_TEST_ADMIN_URL: postgresql://caliber_migrator:ci_ephemeral_migrator_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_APP_URL: postgresql://caliber_app:ci_ephemeral_app_pw@127.0.0.1:5432/caliber_test
+        run: |
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -f sql/migrations/003_auth_hardening.down.sql
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -c "ALTER ROLE caliber_app WITH LOGIN PASSWORD 'ci_ephemeral_app_pw';"
+          python -m unittest tests.test_postgres_tenancy -v

@@ -68,8 +68,16 @@ age --decrypt --identity "$BACKUP_AGE_IDENTITY" caliber-YYYYMMDDTHHMMSSZ.dump.ag
   | pg_restore --clean --if-exists --no-owner --dbname="$STAGING_DB_URL"
 ```
 
-## 7. Known Limitations (Phase 3)
+## 7. Phase 4 Stage 4A Role Separation, Proofs & Encrypted Outbox
 
-- `users` does not yet have RLS enabled because pre-auth login/registration lookup requires resolving an email before `app.current_user_id` is known; Phase 4 will add auth routes with explicit column minimization and server-side scoping.
-- TOTP MFA columns (`mfa_enabled`) are placeholders only; MFA is deferred.
-- Live PostgreSQL testing runs in GitHub Actions CI (`postgres:16` service container) when `CALIBER_TEST_DATABASE_URL` is configured.
+Migration `003_auth_hardening.up.sql` hardens the database foundation without modifying migrations `001` or `002`:
+
+- **Dedicated `auth_sec` schema** (owned by `caliber_migrator`, `REVOKE ALL FROM PUBLIC`). Every `SECURITY DEFINER` function pins `SET search_path = pg_catalog, pg_temp`, uses schema-qualified references, avoids dynamic SQL and `SELECT *`, revokes `PUBLIC` execute, and grants `EXECUTE` strictly to its runtime role.
+- **Three `NOLOGIN` function-owner roles** (all `NOSUPERUSER`, `NOCREATEDB`, `NOCREATEROLE`, `NOBYPASSRLS`, `NOREPLICATION`): `caliber_auth_definer`, `caliber_mailer_definer`, `caliber_maintenance_definer`.
+- **Five isolated runtime roles** (`caliber_runtime` inherits `caliber_app` only; `caliber_verifier_runtime`, `caliber_session_runtime`, `caliber_mailer_runtime`, and `caliber_maintenance_runtime` are `NOINHERIT` with zero group memberships). `caliber_app` stays `NOLOGIN`.
+- **Direct access removed:** Runtime roles have **zero** direct table grants on `users`, `sessions`, `one_time_tokens`, `pending_auth_proofs`, `auth_outbox`, or `audit_logs`. `caliber_auth_definer` has no `UPDATE` grant on `users.role` or `users.mfa_enabled`.
+- **Proof lifecycle:** `pending_auth_proofs` uses immutable relative `CHECK` constraints (no `now()` in `CHECK`s, max 30s TTL). Only `caliber_verifier_runtime` may call `lookup_for_login`, `lookup_for_step_up`, and `record_verified_proof`; only `caliber_session_runtime` may consume proofs via `create_session` or `soft_delete_account_by_session` (deriving identity strictly from the recorded proof row).
+- **Encrypted outbox & delivery guarantee:** `auth_outbox` stores only authenticated ciphertext (X25519 + HKDF-SHA256 + AES-256-GCM; raw tokens are never stored). Claim ownership uses 32-byte `claim_token_hash` leases with exponential retry backoff + jitter and dead-letter ciphertext scrubbing. **SMTP delivery is at-least-once, not exactly-once** — safe because verification/reset tokens are single-use.
+- **Bounded cleanup:** `caliber_maintenance_runtime` calls `auth_sec.cleanup_expired_auth_records(batch_size)` while preserving unexpired `pending_auth_proofs` for replay protection.
+- **Rollback note (intentional difference):** Rolling back `003_auth_hardening.down.sql` restores Migration 002 tables, policies, and `caliber_app` grants, **except** `REVOKE ALL ON SCHEMA public FROM PUBLIC` is intentionally kept revoked as a security-preserving hardening (`caliber_app` retains explicit `USAGE ON SCHEMA public`).
+- **Known limitations:** TOTP MFA (`mfa_enabled`) remains deferred; Flask auth endpoints and frontend auth UI are not yet implemented; live PostgreSQL 16 tests execute in GitHub Actions CI (`tests.test_postgres_auth_hardening`).
