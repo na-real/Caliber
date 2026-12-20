@@ -1,0 +1,4 @@
+# Production WSGI server dependency (Linux/container runtime only).
+# Installed alongside requirements.lock.txt inside the production Dockerfile.
+-r requirements.lock.txt
+gunicorn==23.0.0
