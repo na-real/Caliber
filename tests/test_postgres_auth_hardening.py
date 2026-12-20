@@ -58,19 +58,11 @@ class PostgresAuthHardeningTests(unittest.TestCase):
         cls.mailer = psycopg.connect(MAILER_URL, autocommit=False)
         cls.maint = psycopg.connect(MAINT_URL, autocommit=False)
 
-        with cls.admin.transaction():
-            with cls.admin.cursor() as cur:
-                for tbl in (
-                    "audit_logs",
-                    "auth_outbox",
-                    "pending_auth_proofs",
-                    "user_experiments",
-                    "user_datasets",
-                    "one_time_tokens",
-                    "sessions",
-                    "users",
-                ):
-                    cur.execute(f"DELETE FROM public.{tbl}")
+    def _clear_mutable_outbox(self) -> None:
+        """Clear only the mutable auth_outbox queue (no FKs to users or audit_logs)."""
+        with self.admin.transaction():
+            with self.admin.cursor() as cur:
+                cur.execute("DELETE FROM public.auth_outbox")
 
     @classmethod
     def tearDownClass(cls) -> None:
@@ -333,6 +325,7 @@ class PostgresAuthHardeningTests(unittest.TestCase):
                     )
 
     def test_outbox_claim_ownership_lease_recovery_and_cleanup(self) -> None:
+        self._clear_mutable_outbox()
         email = f"outbox-{uuid.uuid4().hex[:8]}@example.test"
         outbox_id, key_id, ct, nonce, epk = _enc_payload()
         with self.session_issuer.transaction():
@@ -342,13 +335,14 @@ class PostgresAuthHardeningTests(unittest.TestCase):
                     (email, DUMMY_ARGON2, _sha256(), outbox_id, key_id, ct, nonce, epk),
                 )
 
-        # Mailer claims batch
+        # Mailer claims batch (isolated to this test's outbox row)
         with self.mailer.transaction():
             with self.mailer.cursor() as cur:
                 cur.execute("SELECT outbox_id, claim_token FROM auth_sec.claim_outbox_batch(10, 30)")
                 claimed = cur.fetchall()
-                self.assertGreaterEqual(len(claimed), 1)
+                self.assertEqual(len(claimed), 1)
                 c_id, c_tok = claimed[0]
+                self.assertEqual(c_id, outbox_id)
 
         # Wrong claim token cannot complete or delete
         with self.mailer.transaction():
@@ -386,14 +380,30 @@ class PostgresAuthHardeningTests(unittest.TestCase):
 
     def test_audit_log_function_restrictions_and_rls_data_still_isolated(self) -> None:
         uid_a, sess_a, _sid_a = self._register_and_verify(f"aud-{uuid.uuid4().hex[:8]}@example.test")
+        marker = f"m-{uuid.uuid4().hex[:8]}"
         with self.runtime.transaction():
             with self.runtime.cursor() as cur:
                 cur.execute(
                     "SELECT auth_sec.append_audit_event(%s, 'test.event', 'dataset', NULL, 'success', %s::jsonb)",
-                    (sess_a, '{"ok": true}'),
+                    (sess_a, f'{{"marker": "{marker}"}}'),
                 )
-                cur.execute("SELECT event_type FROM auth_sec.list_my_audit_events(%s, 10)", (sess_a,))
-                self.assertEqual(cur.fetchone()[0], "test.event")
+                cur.execute(
+                    "SELECT event_id, event_type, metadata FROM auth_sec.list_my_audit_events(%s, 10)",
+                    (sess_a,),
+                )
+                event_id, event_type, metadata = cur.fetchone()
+                self.assertEqual(event_type, "test.event")
+                self.assertEqual(metadata.get("marker"), marker)
+
+        # Append-only trigger blocks direct UPDATE and DELETE even for admin/migrator
+        with self.assertRaises(self.psycopg.errors.InsufficientPrivilege):
+            with self.admin.transaction():
+                with self.admin.cursor() as cur:
+                    cur.execute("UPDATE public.audit_logs SET outcome = 'failure' WHERE id = %s", (event_id,))
+        with self.assertRaises(self.psycopg.errors.InsufficientPrivilege):
+            with self.admin.transaction():
+                with self.admin.cursor() as cur:
+                    cur.execute("DELETE FROM public.audit_logs WHERE id = %s", (event_id,))
 
         # Forbidden secret key in metadata rejected
         with self.assertRaises(self.psycopg.errors.InvalidParameterValue):
@@ -412,9 +422,7 @@ class PostgresAuthHardeningTests(unittest.TestCase):
             self.assertEqual(cur.fetchone()[0], 0)
 
     def test_outbox_dead_letter_backoff_and_scrubbing(self) -> None:
-        with self.admin.transaction():
-            with self.admin.cursor() as cur:
-                cur.execute("DELETE FROM public.auth_outbox")
+        self._clear_mutable_outbox()
 
         outbox_id, key_id, ct, nonce, epk = _enc_payload()
         with self.session_issuer.transaction():
@@ -472,9 +480,7 @@ class PostgresAuthHardeningTests(unittest.TestCase):
                 self.assertIsNone(cur.fetchone())
 
     def test_concurrent_mailer_workers_skip_locked(self) -> None:
-        with self.admin.transaction():
-            with self.admin.cursor() as cur:
-                cur.execute("DELETE FROM public.auth_outbox")
+        self._clear_mutable_outbox()
 
         for i in range(2):
             outbox_id, key_id, ct, nonce, epk = _enc_payload()
