@@ -1,25 +1,33 @@
-# Project Handoff Summary
+# Caliber — Project Handoff
 
-**Project:** `Caliber — Marketing Campaign Analytics & A/B Testing Workbench`  
-**Path:** `C:\Users\Vandita Mamgain\.gemini\antigravity\scratch\marketing-ab-dashboard`  
-**Stack:** SQLite 3, Python 3.13 (`numpy`, `pandas`, `scipy`), Vite + React 18 + TypeScript + Tailwind CSS + Three.js.
+**Project:** Caliber — Marketing Campaign Analytics & A/B Testing Workbench  
+**Stack:** SQLite 3, Python 3.13 (NumPy, pandas, SciPy), Vite, React 18, TypeScript, Tailwind CSS, Three.js.
 
-## Architecture at a Glance
+## Current repository state
 
-1. **Data Generation (`data/generate_data.py`)**: Deterministic generator (`SEED = 20260417`) creating 42,000 customers, 5 campaigns, 82,600 experiment assignments, and 28-day event logs. Designed around 5 real-world outcomes: `CMP-01` (SHIP), `CMP-02` (SHIP + AOV lift), `CMP-03` (HOLD — SRM + Simpson's Paradox), `CMP-04` (EXTEND — underpowered), `CMP-05` (KILL — friction regression).
-2. **SQL Layer (`sql/01..06_*.sql`)**: Schema DDL, campaign KPIs/ROAS, A/B summary, cohort retention with `LAG` & running sum window functions, multi-stage funnel attribution, and Region × Device segment breakdown.
-3. **Statistical Engine (`python/ab_stats.py`)**: Two-proportion z-test, Wilson score 95% CIs, delta-method relative lift CI, Welch's t-test (AOV & net ARPU), chi-square SRM test, Benjamini-Hochberg FDR q-values, achieved power/MDE, 28-day peeking trajectory, Simpson's Paradox detector.
-4. **Orchestrator (`python/run_pipeline.py`)**: Runs generation → SQLite load → SQL execution → SciPy stats → `bi_exports/*.csv` → `web/src/data/analytics.json`.
-5. **3D Frontend (`web/`)**: Editorial light fintech aesthetic (`#F6F7F9` surface, `#003087` deep navy, `#0070BA` cerulean, semantic emerald/amber/crimson). Pure Three.js `Scene3D.tsx` supports `towers`, `funnel`, and `terrain` modes with raycasting hover tooltips, click-to-select cross-filtering, OrbitControls, and camera presets.
+The published `main` branch is a frontend + analytics portfolio project. The GitHub tree inspected for this handoff did not contain `api/app.py` or `tests/test_security.py`. A separate local development report described SEC-02 through SEC-07 as implemented and tested, but those exact changes are not present in the published repository and have not been independently verified here.
 
-## Quick Verification Commands
+## Security boundaries
 
-- Backend: `.venv\Scripts\python.exe python\verify_pipeline.py`
-- Frontend: `cd web && npm run build`
+- The repository contains a synthetic benchmark SQLite database and precomputed JSON imported by the frontend. Treat both as public.
+- Never add real customer, payment, personal, or confidential data to Git, static assets, or browser bundles.
+- The project is not ready to handle real user accounts or private data without server-side authentication, authorization, per-user data isolation, rate limiting, secure deployment, and privacy controls.
+- `.gitignore` protects future accidental additions; it does not untrack files or erase historical Git objects.
+- Before a real-data deployment, move private data out of the repository and frontend, remove sensitive history if any real data was ever committed, and use an authenticated backend with least-privilege database access.
 
-## Potential Next Steps
+## Local checks
 
-- Connect GitHub remote and push (`git remote add origin <url> && git push -u origin main`).
-- Deploy `web/dist` to Vercel or GitHub Pages for a live portfolio link.
-- Open `bi_exports/*.csv` in Tableau Public and publish a companion workbook link in `README.md`.
-- Add unit tests for `python/ab_stats.py` edge cases (zero conversions, extreme sample ratios).
+```bash
+python python/verify_pipeline.py
+cd web && npm ci && npm run build
+```
+
+Run security scanners (for example npm audit, pip-audit, Gitleaks, Semgrep, and Trivy) in the development/CI environment and record the exact results. Do not report a scan as passed if it was not run.
+
+## Next engineering steps
+
+1. Transfer the exact locally tested Flask API and security regression tests into this repository, if that backend is still intended to be part of Caliber.
+2. Verify SEC-02 through SEC-07 against the checked-in files and rerun the tests.
+3. Run dependency and secret scans.
+4. Configure production host-level HTTP headers and TLS if deploying.
+5. Implement and test authentication, authorization, user isolation, and rate limiting before adding any private user/customer data.

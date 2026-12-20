@@ -12,13 +12,22 @@ web/dist/
 web/.vite/
 npm-debug.log*
 
-# Generated local artifacts (DB can be rebuilt via python/run_pipeline.py)
-# We keep bi_exports/ and web/src/data/analytics.json committed so the dashboard
-# and Tableau/Power BI workbooks run immediately after cloning.
+# Generated local artifacts
 data/raw/*.csv
 data/*.db-journal
 data/*.db-wal
 data/*.db-shm
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets/
 
 # OS / IDE
 .DS_Store
