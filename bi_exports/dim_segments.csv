@@ -1,0 +1,37 @@
+segment_id,region,device_type,customer_tier
+SEG-01,APAC,Desktop,New
+SEG-02,APAC,Desktop,Occasional
+SEG-03,APAC,Desktop,Power User
+SEG-04,APAC,Mobile App,New
+SEG-05,APAC,Mobile App,Occasional
+SEG-06,APAC,Mobile App,Power User
+SEG-07,APAC,Mobile Web,New
+SEG-08,APAC,Mobile Web,Occasional
+SEG-09,APAC,Mobile Web,Power User
+SEG-10,Europe,Desktop,New
+SEG-11,Europe,Desktop,Occasional
+SEG-12,Europe,Desktop,Power User
+SEG-13,Europe,Mobile App,New
+SEG-14,Europe,Mobile App,Occasional
+SEG-15,Europe,Mobile App,Power User
+SEG-16,Europe,Mobile Web,New
+SEG-17,Europe,Mobile Web,Occasional
+SEG-18,Europe,Mobile Web,Power User
+SEG-19,LATAM,Desktop,New
+SEG-20,LATAM,Desktop,Occasional
+SEG-21,LATAM,Desktop,Power User
+SEG-22,LATAM,Mobile App,New
+SEG-23,LATAM,Mobile App,Occasional
+SEG-24,LATAM,Mobile App,Power User
+SEG-25,LATAM,Mobile Web,New
+SEG-26,LATAM,Mobile Web,Occasional
+SEG-27,LATAM,Mobile Web,Power User
+SEG-28,North America,Desktop,New
+SEG-29,North America,Desktop,Occasional
+SEG-30,North America,Desktop,Power User
+SEG-31,North America,Mobile App,New
+SEG-32,North America,Mobile App,Occasional
+SEG-33,North America,Mobile App,Power User
+SEG-34,North America,Mobile Web,New
+SEG-35,North America,Mobile Web,Occasional
+SEG-36,North America,Mobile Web,Power User
