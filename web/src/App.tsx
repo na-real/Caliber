@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { BarChart3, Calculator, Database, FileSpreadsheet, Layers, Lightbulb } from 'lucide-react';
+import { BarChart3, Calculator, CreditCard, Database, FileSpreadsheet, Layers, Lightbulb } from 'lucide-react';
 import rawData from './data/analytics.json';
 import type { AnalyticsPayload } from './types/analytics';
 import { Scene3D, type SceneMode } from './components/Scene3D';
 import { KpiRibbon } from './components/KpiRibbon';
 import { ExperimentView } from './components/ExperimentView';
+import { PaymentsView } from './components/PaymentsView';
 import { SqlExplorer } from './components/SqlExplorer';
 import { SegmentsView } from './components/SegmentsView';
 import { InsightsView } from './components/InsightsView';
@@ -13,13 +14,14 @@ import { BiExportsView } from './components/BiExportsView';
 
 const data = rawData as unknown as AnalyticsPayload;
 
-type TabId = 'experiments' | 'segments' | 'insights' | 'sql' | 'power' | 'bi';
+type TabId = 'experiments' | 'payments' | 'segments' | 'insights' | 'sql' | 'power' | 'bi';
 
 const TABS: { id: TabId; label: string; icon: typeof BarChart3 }[] = [
   { id: 'experiments', label: 'A/B Analysis', icon: BarChart3 },
+  { id: 'payments', label: 'Payment Intelligence', icon: CreditCard },
   { id: 'segments', label: 'Segments & Paradox', icon: Layers },
   { id: 'insights', label: 'Recommendations', icon: Lightbulb },
-  { id: 'sql', label: 'SQL Queries', icon: Database },
+  { id: 'sql', label: 'SQL Queries (20)', icon: Database },
   { id: 'power', label: 'Power Lab', icon: Calculator },
   { id: 'bi', label: 'Tableau / Power BI', icon: FileSpreadsheet },
 ];
@@ -39,26 +41,27 @@ export default function App() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#003087] font-mono text-sm font-bold text-white">
-              C
+              P
             </div>
             <div>
               <h1 className="text-sm font-semibold tracking-tight text-slate-900 sm:text-base">
-                Caliber <span className="font-normal text-slate-400">/</span>{' '}
-                <span className="font-medium text-slate-600">Marketing Analytics &amp; A/B Workbench</span>
+                PayPulse <span className="font-normal text-slate-400">/</span>{' '}
+                <span className="font-medium text-slate-600">Marketing, Payments &amp; A/B Workbench</span>
               </h1>
               <p className="text-[11px] text-slate-500">
                 {data.meta.window} · {data.meta.total_customers.toLocaleString()} customers ·{' '}
-                {data.meta.total_assignments.toLocaleString()} experiment assignments
+                {data.meta.total_assignments.toLocaleString()} assignments
+                {data.meta.total_transactions ? ` · ${data.meta.total_transactions.toLocaleString()} payments` : ''}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-2 text-[11px]">
             <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-slate-600">
-              SQLite · NumPy · SciPy
+              SQLite · PostgreSQL · Flask
             </span>
             <span className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-slate-600">
-              Three.js 3D
+              SciPy · Three.js 3D
             </span>
           </div>
         </div>
@@ -110,6 +113,7 @@ export default function App() {
               onSelect={setSelectedCampaignId}
             />
           )}
+          {activeTab === 'payments' && <PaymentsView payments={data.payments} />}
           {activeTab === 'segments' && (
             <SegmentsView
               experiments={data.experiments}
@@ -128,9 +132,9 @@ export default function App() {
 
       <footer className="border-t border-slate-200 bg-white py-4">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 text-[11px] text-slate-500 sm:px-6">
-          <span>Caliber · Marketing Campaign Analytics &amp; Experimentation Portfolio Project</span>
+          <span>PayPulse (Caliber Engine) · Marketing, Payments &amp; Experimentation Analytics</span>
           <span className="font-mono">
-            Reproducible synthetic dataset (seed 20260417) · Updated {data.meta.generated_at}
+            Modeled benchmark dataset (seed 20260417) · Updated {data.meta.generated_at}
           </span>
         </div>
       </footer>

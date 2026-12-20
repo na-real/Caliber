@@ -1,8 +1,8 @@
 """
-End-to-end analytics pipeline:
-  1. Generates realistic synthetic campaign & experiment datasets (if missing or forced)
-  2. Loads normalized tables into SQLite (data/marketing_analytics.db)
-  3. Executes all analytical SQL queries in sql/
+End-to-end analytics pipeline for PayPulse (Caliber A/B Testing Engine):
+  1. Generates deterministic campaign, experiment & payment datasets (if missing)
+  2. Loads normalized tables (including payment_transactions) into SQLite
+  3. Executes all 20 analytical SQL queries in sql/
   4. Runs rigorous SciPy A/B testing & statistical diagnostics
   5. Exports Tableau & Power BI ready CSV files into bi_exports/
   6. Writes web/src/data/analytics.json powering the interactive 3D web dashboard
@@ -32,7 +32,13 @@ BI_DIR = ROOT / "bi_exports"
 WEB_DATA_PATH = ROOT / "web" / "src" / "data" / "analytics.json"
 
 
-def load_sqlite(campaigns: pd.DataFrame, customers: pd.DataFrame, assignments: pd.DataFrame, events: pd.DataFrame) -> sqlite3.Connection:
+def load_sqlite(
+    campaigns: pd.DataFrame,
+    customers: pd.DataFrame,
+    assignments: pd.DataFrame,
+    events: pd.DataFrame,
+    payments: pd.DataFrame,
+) -> sqlite3.Connection:
     if DB_PATH.exists():
         DB_PATH.unlink()
     conn = sqlite3.connect(DB_PATH)
@@ -43,6 +49,7 @@ def load_sqlite(campaigns: pd.DataFrame, customers: pd.DataFrame, assignments: p
     customers.to_sql("customers", conn, if_exists="append", index=False)
     assignments.to_sql("experiment_assignments", conn, if_exists="append", index=False)
     events.to_sql("conversion_events", conn, if_exists="append", index=False)
+    payments.to_sql("payment_transactions", conn, if_exists="append", index=False)
     conn.commit()
     return conn
 
@@ -54,6 +61,21 @@ def run_sql_library(conn: sqlite3.Connection) -> dict[str, dict]:
         ("cohort_retention", "04_cohort_retention.sql", "Monthly Cohort Retention"),
         ("funnel_attribution", "05_funnel_attribution.sql", "Multi-Stage Funnel Drop-Off"),
         ("segment_breakdown", "06_segment_breakdown.sql", "Region x Device Segment Lift"),
+        ("payment_method_performance", "07_payment_method_performance.sql", "Payment Method Reliability & Fees"),
+        ("payment_failure_reasons", "08_payment_failure_reasons.sql", "Top Failure & Decline Reasons"),
+        ("retry_recovery_analysis", "09_retry_recovery_analysis.sql", "Retry Recovery Analysis"),
+        ("daily_rolling_7d_gmv", "10_daily_rolling_7d_gmv.sql", "Daily & 7-Day Rolling GMV"),
+        ("rfm_segmentation", "11_rfm_segmentation.sql", "Customer RFM Segmentation (NTILE)"),
+        ("channel_payment_mix", "12_channel_payment_mix.sql", "Payment Method Mix by Variant"),
+        ("refund_rate_by_campaign", "13_refund_rate_by_campaign.sql", "Refund Rate by Campaign"),
+        ("promo_cannibalization", "14_promo_cannibalization.sql", "Promo Efficiency by Tier"),
+        ("high_value_customers", "15_high_value_customers.sql", "Top 25 High-Value Customers"),
+        ("device_failure_matrix", "16_device_failure_matrix.sql", "Device x Method Failure Matrix"),
+        ("region_payment_preferences", "17_region_payment_preferences.sql", "Regional Payment Preferences"),
+        ("acquisition_src_ltv", "18_acquisition_src_ltv.sql", "Acquisition Source LTV & ARPU"),
+        ("weekly_pacing_tracker", "19_weekly_pacing_tracker.sql", "Weekly Campaign Pacing"),
+        ("srm_daily_balance", "20_srm_daily_balance.sql", "Daily SRM Balance Audit"),
+        ("tier_simpsons_check", "21_tier_simpsons_check.sql", "SQL Simpson's Paradox Check"),
     ]
     out = {}
     for key, filename, title in sql_files:
@@ -74,6 +96,7 @@ def export_bi_files(
     campaigns: pd.DataFrame,
     full_df: pd.DataFrame,
     experiments: list[dict],
+    payments: pd.DataFrame,
 ) -> None:
     BI_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -147,17 +170,70 @@ def export_bi_files(
         })
     pd.DataFrame(summary_rows).to_csv(BI_DIR / "summary_ab_results.csv", index=False)
 
+    # fact_payments (aggregated by campaign, payment_method, status for fast BI slicing)
+    fact_pay = (
+        payments.groupby(["campaign_id", "payment_method", "transaction_status", "is_retry"], as_index=False)
+        .agg(
+            transactions=("transaction_id", "count"),
+            amount_usd=("amount_usd", "sum"),
+            processing_fee_usd=("processing_fee_usd", "sum"),
+        )
+    )
+    fact_pay.to_csv(BI_DIR / "fact_payments.csv", index=False)
+
+
+def build_payments_summary(payments: pd.DataFrame, sql_outputs: dict[str, dict]) -> dict:
+    total_attempts = int(len(payments))
+    succeeded_mask = payments["transaction_status"] == "succeeded"
+    failed_mask = payments["transaction_status"].isin(["failed", "declined"])
+    refunded_mask = payments["transaction_status"] == "refunded"
+    retry_mask = payments["is_retry"] == 1
+    retry_recovered_mask = retry_mask & payments["transaction_status"].isin(["succeeded", "refunded"])
+
+    succeeded_txns = int(succeeded_mask.sum())
+    failed_txns = int(failed_mask.sum())
+    refunded_txns = int(refunded_mask.sum())
+    retry_attempts = int(retry_mask.sum())
+    retry_recovered = int(retry_recovered_mask.sum())
+    gross_completed = succeeded_txns + refunded_txns
+
+    return {
+        "kpis": {
+            "total_attempts": total_attempts,
+            "succeeded_txns": succeeded_txns,
+            "failed_txns": failed_txns,
+            "refunded_txns": refunded_txns,
+            "success_rate_pct": round(succeeded_txns / max(1, total_attempts) * 100.0, 2),
+            "failure_rate_pct": round(failed_txns / max(1, total_attempts) * 100.0, 2),
+            "refund_rate_pct": round(refunded_txns / max(1, gross_completed) * 100.0, 2),
+            "succeeded_gmv_usd": round(float(payments.loc[succeeded_mask, "amount_usd"].sum()), 2),
+            "total_fees_usd": round(float(payments["processing_fee_usd"].sum()), 2),
+            "retry_attempts": retry_attempts,
+            "retry_recovered_txns": retry_recovered,
+            "retry_recovery_rate_pct": round(retry_recovered / max(1, retry_attempts) * 100.0, 2),
+            "recovered_gmv_usd": round(float(payments.loc[retry_mask & succeeded_mask, "amount_usd"].sum()), 2),
+        },
+        "methods": sql_outputs["payment_method_performance"]["rows"],
+        "failure_reasons": sql_outputs["payment_failure_reasons"]["rows"],
+        "retries": sql_outputs["retry_recovery_analysis"]["rows"],
+        "daily_gmv": sql_outputs["daily_rolling_7d_gmv"]["rows"],
+        "rfm_segments": sql_outputs["rfm_segmentation"]["rows"],
+        "device_failure_matrix": sql_outputs["device_failure_matrix"]["rows"],
+        "channel_mix": sql_outputs["channel_payment_mix"]["rows"],
+    }
+
 
 def main() -> None:
-    if not (RAW_DIR / "customers.csv").exists():
+    if not (RAW_DIR / "customers.csv").exists() or not (RAW_DIR / "payment_transactions.csv").exists():
         generate_raw_data()
 
     campaigns = pd.read_csv(RAW_DIR / "campaigns.csv")
     customers = pd.read_csv(RAW_DIR / "customers.csv")
     assignments = pd.read_csv(RAW_DIR / "experiment_assignments.csv")
     events = pd.read_csv(RAW_DIR / "conversion_events.csv")
+    payments = pd.read_csv(RAW_DIR / "payment_transactions.csv")
 
-    conn = load_sqlite(campaigns, customers, assignments, events)
+    conn = load_sqlite(campaigns, customers, assignments, events, payments)
     sql_outputs = run_sql_library(conn)
 
     # Joined analytical frame for Python/SciPy inference
@@ -193,7 +269,8 @@ def main() -> None:
 
     experiments = analyze_all_experiments(campaigns, full_df)
     recommendations = classify_and_recommend(experiments)
-    export_bi_files(campaigns, full_df, experiments)
+    export_bi_files(campaigns, full_df, experiments, payments)
+    payments_summary = build_payments_summary(payments, sql_outputs)
 
     # Build 3D Region x Channel lift matrix for the interactive 3D terrain view
     matrix_rows = []
@@ -230,12 +307,14 @@ def main() -> None:
 
     payload = {
         "meta": {
-            "project": "Caliber — Marketing Campaign Analytics & A/B Testing Workbench",
+            "project": "PayPulse — Marketing, Payments & A/B Experimentation Workbench",
             "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
             "window": "2026-02-01 to 2026-02-28 (28 days)",
-            "engine": "SQLite 3 + Python 3.13 (pandas, numpy, scipy)",
+            "engine": "SQLite 3 / PostgreSQL DDL + Python 3.13 (pandas, numpy, scipy, Flask)",
             "total_customers": int(len(customers)),
             "total_assignments": int(len(assignments)),
+            "total_transactions": int(len(payments)),
+            "sql_query_count": len(sql_outputs),
         },
         "overview": {
             "total_exposed": total_exposed,
@@ -252,9 +331,11 @@ def main() -> None:
         "experiments": experiments,
         "recommendations": recommendations,
         "region_channel_matrix": matrix_rows,
+        "payments": payments_summary,
         "sql_queries": sql_outputs,
         "bi_files": [
             {"file": "bi_exports/fact_experiments.csv", "desc": "Star-schema fact table sliced by campaign, variant, region, device, tier"},
+            {"file": "bi_exports/fact_payments.csv", "desc": "Payment transactions fact table by campaign, method, status, and retry flag"},
             {"file": "bi_exports/fact_daily_trends.csv", "desc": "28-day cumulative conversion, CI bounds, and peeking p-value series"},
             {"file": "bi_exports/summary_ab_results.csv", "desc": "Executive A/B test summary with z-stats, FDR q-values, SRM, power, ROAS"},
             {"file": "bi_exports/dim_campaigns.csv", "desc": "Campaign metadata, hypotheses, guardrails, and budgets"},

@@ -22,6 +22,7 @@ def main() -> None:
         ("customers", 40000),
         ("experiment_assignments", 80000),
         ("conversion_events", 80000),
+        ("payment_transactions", 10000),
     ]:
         count = conn.execute(f"SELECT COUNT(*) FROM {tbl}").fetchone()[0]
         assert count >= min_rows, f"{tbl} has too few rows: {count}"
@@ -31,6 +32,7 @@ def main() -> None:
         "dim_campaigns.csv",
         "dim_segments.csv",
         "fact_experiments.csv",
+        "fact_payments.csv",
         "fact_daily_trends.csv",
         "summary_ab_results.csv",
     ]:
@@ -38,6 +40,8 @@ def main() -> None:
         assert p.exists() and p.stat().st_size > 100, f"BI export missing or empty: {csv_name}"
 
     data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+    assert len(data["sql_queries"]) >= 20, f"Expected >=20 SQL queries, got {len(data['sql_queries'])}"
+    assert "payments" in data and data["payments"]["kpis"]["total_attempts"] >= 10000, "Payments summary missing"
     exps = data["experiments"]
     assert len(exps) == 5
     decisions = {e["campaign_id"]: e["decision"] for e in exps}

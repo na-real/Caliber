@@ -1,11 +1,13 @@
 {
   "meta": {
-    "project": "Caliber \u2014 Marketing Campaign Analytics & A/B Testing Workbench",
-    "generated_at": "2026-12-20 19:08 UTC",
+    "project": "PayPulse \u2014 Marketing, Payments & A/B Experimentation Workbench",
+    "generated_at": "2026-12-20 19:36 UTC",
     "window": "2026-02-01 to 2026-02-28 (28 days)",
-    "engine": "SQLite 3 + Python 3.13 (pandas, numpy, scipy)",
+    "engine": "SQLite 3 / PostgreSQL DDL + Python 3.13 (pandas, numpy, scipy, Flask)",
     "total_customers": 42000,
-    "total_assignments": 82600
+    "total_assignments": 82600,
+    "total_transactions": 12009,
+    "sql_query_count": 20
   },
   "overview": {
     "total_exposed": 77766,
@@ -3440,6 +3442,933 @@
       "users": 5854
     }
   ],
+  "payments": {
+    "kpis": {
+      "total_attempts": 12009,
+      "succeeded_txns": 6503,
+      "failed_txns": 5291,
+      "refunded_txns": 215,
+      "success_rate_pct": 54.15,
+      "failure_rate_pct": 44.06,
+      "refund_rate_pct": 3.2,
+      "succeeded_gmv_usd": 597145.49,
+      "total_fees_usd": 17510.7,
+      "retry_attempts": 1841,
+      "retry_recovered_txns": 680,
+      "retry_recovery_rate_pct": 36.94,
+      "recovered_gmv_usd": 60571.52
+    },
+    "methods": [
+      {
+        "payment_method": "PayPal Wallet",
+        "total_attempts": 4809,
+        "succeeded_txns": 2611,
+        "failed_txns": 1244,
+        "declined_txns": 857,
+        "refunded_txns": 97,
+        "success_rate_pct": 54.29,
+        "failure_rate_pct": 43.69,
+        "refund_rate_pct": 3.58,
+        "succeeded_gmv_usd": 236693.6,
+        "avg_ticket_usd": 90.65,
+        "total_fees_usd": 6737.83
+      },
+      {
+        "payment_method": "Card",
+        "total_attempts": 3551,
+        "succeeded_txns": 1906,
+        "failed_txns": 690,
+        "declined_txns": 884,
+        "refunded_txns": 71,
+        "success_rate_pct": 53.68,
+        "failure_rate_pct": 44.33,
+        "refund_rate_pct": 3.59,
+        "succeeded_gmv_usd": 173264.45,
+        "avg_ticket_usd": 90.9,
+        "total_fees_usd": 5630.62
+      },
+      {
+        "payment_method": "Pay Later",
+        "total_attempts": 2062,
+        "succeeded_txns": 1138,
+        "failed_txns": 247,
+        "declined_txns": 649,
+        "refunded_txns": 28,
+        "success_rate_pct": 55.19,
+        "failure_rate_pct": 43.45,
+        "refund_rate_pct": 2.4,
+        "succeeded_gmv_usd": 112578.44,
+        "avg_ticket_usd": 98.93,
+        "total_fees_usd": 4028.75
+      },
+      {
+        "payment_method": "Bank Transfer",
+        "total_attempts": 1587,
+        "succeeded_txns": 848,
+        "failed_txns": 596,
+        "declined_txns": 124,
+        "refunded_txns": 19,
+        "success_rate_pct": 53.43,
+        "failure_rate_pct": 45.37,
+        "refund_rate_pct": 2.19,
+        "succeeded_gmv_usd": 74609.0,
+        "avg_ticket_usd": 87.98,
+        "total_fees_usd": 1113.5
+      }
+    ],
+    "failure_reasons": [
+      {
+        "failure_reason": "Insufficient Funds",
+        "transaction_status": "failed",
+        "failure_count": 1783,
+        "share_of_failures_pct": 33.7,
+        "attempted_gmv_at_risk_usd": 146751.73,
+        "avg_failed_amount_usd": 82.31
+      },
+      {
+        "failure_reason": "Risk Hold",
+        "transaction_status": "declined",
+        "failure_count": 1254,
+        "share_of_failures_pct": 23.7,
+        "attempted_gmv_at_risk_usd": 103521.79,
+        "avg_failed_amount_usd": 82.55
+      },
+      {
+        "failure_reason": "Issuer Declined",
+        "transaction_status": "declined",
+        "failure_count": 1049,
+        "share_of_failures_pct": 19.83,
+        "attempted_gmv_at_risk_usd": 86439.0,
+        "avg_failed_amount_usd": 82.4
+      },
+      {
+        "failure_reason": "Network Timeout",
+        "transaction_status": "failed",
+        "failure_count": 801,
+        "share_of_failures_pct": 15.14,
+        "attempted_gmv_at_risk_usd": 65689.77,
+        "avg_failed_amount_usd": 82.01
+      },
+      {
+        "failure_reason": "Card Expired",
+        "transaction_status": "declined",
+        "failure_count": 211,
+        "share_of_failures_pct": 3.99,
+        "attempted_gmv_at_risk_usd": 16700.78,
+        "avg_failed_amount_usd": 79.15
+      },
+      {
+        "failure_reason": "3DS Auth Failed",
+        "transaction_status": "failed",
+        "failure_count": 193,
+        "share_of_failures_pct": 3.65,
+        "attempted_gmv_at_risk_usd": 16611.44,
+        "avg_failed_amount_usd": 86.07
+      }
+    ],
+    "retries": [
+      {
+        "payment_method": "PayPal Wallet",
+        "initial_attempts": 4099,
+        "retry_attempts": 710,
+        "retry_recovered_txns": 269,
+        "retry_recovery_rate_pct": 37.89,
+        "recovered_gmv_usd": 24015.76
+      },
+      {
+        "payment_method": "Card",
+        "initial_attempts": 2994,
+        "retry_attempts": 557,
+        "retry_recovered_txns": 192,
+        "retry_recovery_rate_pct": 34.47,
+        "recovered_gmv_usd": 16876.74
+      },
+      {
+        "payment_method": "Pay Later",
+        "initial_attempts": 1745,
+        "retry_attempts": 317,
+        "retry_recovered_txns": 132,
+        "retry_recovery_rate_pct": 41.64,
+        "recovered_gmv_usd": 12564.16
+      },
+      {
+        "payment_method": "Bank Transfer",
+        "initial_attempts": 1330,
+        "retry_attempts": 257,
+        "retry_recovered_txns": 87,
+        "retry_recovery_rate_pct": 33.85,
+        "recovered_gmv_usd": 7114.86
+      }
+    ],
+    "daily_gmv": [
+      {
+        "transaction_date": "2026-02-01",
+        "total_attempts": 427,
+        "succeeded_txns": 238,
+        "daily_gmv_usd": 22223.21,
+        "rolling_7d_avg_gmv_usd": 22223.21,
+        "cumulative_gmv_usd": 22223.21,
+        "daily_failure_rate_pct": 41.92
+      },
+      {
+        "transaction_date": "2026-02-02",
+        "total_attempts": 452,
+        "succeeded_txns": 248,
+        "daily_gmv_usd": 22647.21,
+        "rolling_7d_avg_gmv_usd": 22435.21,
+        "cumulative_gmv_usd": 44870.42,
+        "daily_failure_rate_pct": 42.92
+      },
+      {
+        "transaction_date": "2026-02-03",
+        "total_attempts": 426,
+        "succeeded_txns": 227,
+        "daily_gmv_usd": 20619.2,
+        "rolling_7d_avg_gmv_usd": 21829.87,
+        "cumulative_gmv_usd": 65489.62,
+        "daily_failure_rate_pct": 44.37
+      },
+      {
+        "transaction_date": "2026-02-04",
+        "total_attempts": 407,
+        "succeeded_txns": 216,
+        "daily_gmv_usd": 19021.22,
+        "rolling_7d_avg_gmv_usd": 21127.71,
+        "cumulative_gmv_usd": 84510.84,
+        "daily_failure_rate_pct": 45.45
+      },
+      {
+        "transaction_date": "2026-02-05",
+        "total_attempts": 421,
+        "succeeded_txns": 231,
+        "daily_gmv_usd": 21147.63,
+        "rolling_7d_avg_gmv_usd": 21131.69,
+        "cumulative_gmv_usd": 105658.47,
+        "daily_failure_rate_pct": 42.76
+      },
+      {
+        "transaction_date": "2026-02-06",
+        "total_attempts": 451,
+        "succeeded_txns": 236,
+        "daily_gmv_usd": 21500.72,
+        "rolling_7d_avg_gmv_usd": 21193.2,
+        "cumulative_gmv_usd": 127159.19,
+        "daily_failure_rate_pct": 45.45
+      },
+      {
+        "transaction_date": "2026-02-07",
+        "total_attempts": 407,
+        "succeeded_txns": 228,
+        "daily_gmv_usd": 21272.38,
+        "rolling_7d_avg_gmv_usd": 21204.51,
+        "cumulative_gmv_usd": 148431.57,
+        "daily_failure_rate_pct": 43.24
+      },
+      {
+        "transaction_date": "2026-02-08",
+        "total_attempts": 465,
+        "succeeded_txns": 253,
+        "daily_gmv_usd": 22919.42,
+        "rolling_7d_avg_gmv_usd": 21303.97,
+        "cumulative_gmv_usd": 171350.99,
+        "daily_failure_rate_pct": 43.01
+      },
+      {
+        "transaction_date": "2026-02-09",
+        "total_attempts": 456,
+        "succeeded_txns": 234,
+        "daily_gmv_usd": 21070.69,
+        "rolling_7d_avg_gmv_usd": 21078.75,
+        "cumulative_gmv_usd": 192421.68,
+        "daily_failure_rate_pct": 46.93
+      },
+      {
+        "transaction_date": "2026-02-10",
+        "total_attempts": 433,
+        "succeeded_txns": 236,
+        "daily_gmv_usd": 21808.51,
+        "rolling_7d_avg_gmv_usd": 21248.65,
+        "cumulative_gmv_usd": 214230.19,
+        "daily_failure_rate_pct": 44.34
+      },
+      {
+        "transaction_date": "2026-02-11",
+        "total_attempts": 426,
+        "succeeded_txns": 228,
+        "daily_gmv_usd": 22493.11,
+        "rolling_7d_avg_gmv_usd": 21744.64,
+        "cumulative_gmv_usd": 236723.3,
+        "daily_failure_rate_pct": 45.07
+      },
+      {
+        "transaction_date": "2026-02-12",
+        "total_attempts": 410,
+        "succeeded_txns": 225,
+        "daily_gmv_usd": 20005.68,
+        "rolling_7d_avg_gmv_usd": 21581.5,
+        "cumulative_gmv_usd": 256728.98,
+        "daily_failure_rate_pct": 43.9
+      },
+      {
+        "transaction_date": "2026-02-13",
+        "total_attempts": 431,
+        "succeeded_txns": 240,
+        "daily_gmv_usd": 23547.81,
+        "rolling_7d_avg_gmv_usd": 21873.94,
+        "cumulative_gmv_usd": 280276.79,
+        "daily_failure_rate_pct": 42.69
+      },
+      {
+        "transaction_date": "2026-02-14",
+        "total_attempts": 440,
+        "succeeded_txns": 244,
+        "daily_gmv_usd": 20751.34,
+        "rolling_7d_avg_gmv_usd": 21799.51,
+        "cumulative_gmv_usd": 301028.13,
+        "daily_failure_rate_pct": 43.41
+      },
+      {
+        "transaction_date": "2026-02-15",
+        "total_attempts": 439,
+        "succeeded_txns": 245,
+        "daily_gmv_usd": 22975.49,
+        "rolling_7d_avg_gmv_usd": 21807.52,
+        "cumulative_gmv_usd": 324003.62,
+        "daily_failure_rate_pct": 41.0
+      },
+      {
+        "transaction_date": "2026-02-16",
+        "total_attempts": 420,
+        "succeeded_txns": 223,
+        "daily_gmv_usd": 20621.9,
+        "rolling_7d_avg_gmv_usd": 21743.41,
+        "cumulative_gmv_usd": 344625.52,
+        "daily_failure_rate_pct": 45.95
+      },
+      {
+        "transaction_date": "2026-02-17",
+        "total_attempts": 444,
+        "succeeded_txns": 230,
+        "daily_gmv_usd": 21201.89,
+        "rolling_7d_avg_gmv_usd": 21656.75,
+        "cumulative_gmv_usd": 365827.41,
+        "daily_failure_rate_pct": 46.4
+      },
+      {
+        "transaction_date": "2026-02-18",
+        "total_attempts": 427,
+        "succeeded_txns": 223,
+        "daily_gmv_usd": 20033.29,
+        "rolling_7d_avg_gmv_usd": 21305.34,
+        "cumulative_gmv_usd": 385860.7,
+        "daily_failure_rate_pct": 45.9
+      },
+      {
+        "transaction_date": "2026-02-19",
+        "total_attempts": 388,
+        "succeeded_txns": 212,
+        "daily_gmv_usd": 20042.57,
+        "rolling_7d_avg_gmv_usd": 21310.61,
+        "cumulative_gmv_usd": 405903.27,
+        "daily_failure_rate_pct": 44.59
+      },
+      {
+        "transaction_date": "2026-02-20",
+        "total_attempts": 398,
+        "succeeded_txns": 218,
+        "daily_gmv_usd": 19664.7,
+        "rolling_7d_avg_gmv_usd": 20755.88,
+        "cumulative_gmv_usd": 425567.97,
+        "daily_failure_rate_pct": 43.97
+      },
+      {
+        "transaction_date": "2026-02-21",
+        "total_attempts": 434,
+        "succeeded_txns": 248,
+        "daily_gmv_usd": 23015.66,
+        "rolling_7d_avg_gmv_usd": 21079.36,
+        "cumulative_gmv_usd": 448583.63,
+        "daily_failure_rate_pct": 41.94
+      },
+      {
+        "transaction_date": "2026-02-22",
+        "total_attempts": 394,
+        "succeeded_txns": 226,
+        "daily_gmv_usd": 19676.38,
+        "rolling_7d_avg_gmv_usd": 20608.06,
+        "cumulative_gmv_usd": 468260.01,
+        "daily_failure_rate_pct": 41.12
+      },
+      {
+        "transaction_date": "2026-02-23",
+        "total_attempts": 428,
+        "succeeded_txns": 238,
+        "daily_gmv_usd": 22389.76,
+        "rolling_7d_avg_gmv_usd": 20860.61,
+        "cumulative_gmv_usd": 490649.77,
+        "daily_failure_rate_pct": 42.76
+      },
+      {
+        "transaction_date": "2026-02-24",
+        "total_attempts": 437,
+        "succeeded_txns": 231,
+        "daily_gmv_usd": 20572.33,
+        "rolling_7d_avg_gmv_usd": 20770.67,
+        "cumulative_gmv_usd": 511222.1,
+        "daily_failure_rate_pct": 44.39
+      },
+      {
+        "transaction_date": "2026-02-25",
+        "total_attempts": 428,
+        "succeeded_txns": 235,
+        "daily_gmv_usd": 21492.65,
+        "rolling_7d_avg_gmv_usd": 20979.15,
+        "cumulative_gmv_usd": 532714.75,
+        "daily_failure_rate_pct": 42.29
+      },
+      {
+        "transaction_date": "2026-02-26",
+        "total_attempts": 439,
+        "succeeded_txns": 237,
+        "daily_gmv_usd": 21138.35,
+        "rolling_7d_avg_gmv_usd": 21135.69,
+        "cumulative_gmv_usd": 553853.1,
+        "daily_failure_rate_pct": 43.96
+      },
+      {
+        "transaction_date": "2026-02-27",
+        "total_attempts": 446,
+        "succeeded_txns": 228,
+        "daily_gmv_usd": 22024.04,
+        "rolling_7d_avg_gmv_usd": 21472.74,
+        "cumulative_gmv_usd": 575877.14,
+        "daily_failure_rate_pct": 46.86
+      },
+      {
+        "transaction_date": "2026-02-28",
+        "total_attempts": 435,
+        "succeeded_txns": 225,
+        "daily_gmv_usd": 21268.35,
+        "rolling_7d_avg_gmv_usd": 21223.12,
+        "cumulative_gmv_usd": 597145.49,
+        "daily_failure_rate_pct": 46.67
+      }
+    ],
+    "rfm_segments": [
+      {
+        "rfm_segment": "Needs Reactivation",
+        "customers": 2324,
+        "share_pct": 37.87,
+        "avg_txns": 1.02,
+        "avg_gmv_usd": 79.78,
+        "total_gmv_usd": 185404.46
+      },
+      {
+        "rfm_segment": "Champions",
+        "customers": 826,
+        "share_pct": 13.46,
+        "avg_txns": 1.19,
+        "avg_gmv_usd": 142.57,
+        "total_gmv_usd": 117760.58
+      },
+      {
+        "rfm_segment": "Loyal High-Value",
+        "customers": 780,
+        "share_pct": 12.71,
+        "avg_txns": 1.15,
+        "avg_gmv_usd": 141.15,
+        "total_gmv_usd": 110099.39
+      },
+      {
+        "rfm_segment": "At Risk (High Value)",
+        "customers": 745,
+        "share_pct": 12.14,
+        "avg_txns": 1.06,
+        "avg_gmv_usd": 134.23,
+        "total_gmv_usd": 99999.71
+      },
+      {
+        "rfm_segment": "Promising",
+        "customers": 1462,
+        "share_pct": 23.82,
+        "avg_txns": 1.01,
+        "avg_gmv_usd": 57.37,
+        "total_gmv_usd": 83881.35
+      }
+    ],
+    "device_failure_matrix": [
+      {
+        "device_type": "Mobile Web",
+        "payment_method": "Bank Transfer",
+        "total_attempts": 314,
+        "succeeded_txns": 160,
+        "failed_txns": 151,
+        "failure_rate_pct": 48.09,
+        "avg_ticket_usd": 89.29
+      },
+      {
+        "device_type": "Mobile Web",
+        "payment_method": "Card",
+        "total_attempts": 688,
+        "succeeded_txns": 367,
+        "failed_txns": 314,
+        "failure_rate_pct": 45.64,
+        "avg_ticket_usd": 89.04
+      },
+      {
+        "device_type": "Mobile App",
+        "payment_method": "Bank Transfer",
+        "total_attempts": 800,
+        "succeeded_txns": 425,
+        "failed_txns": 364,
+        "failure_rate_pct": 45.5,
+        "avg_ticket_usd": 88.28
+      },
+      {
+        "device_type": "Desktop",
+        "payment_method": "PayPal Wallet",
+        "total_attempts": 1395,
+        "succeeded_txns": 736,
+        "failed_txns": 634,
+        "failure_rate_pct": 45.45,
+        "avg_ticket_usd": 88.17
+      },
+      {
+        "device_type": "Desktop",
+        "payment_method": "Card",
+        "total_attempts": 1044,
+        "succeeded_txns": 552,
+        "failed_txns": 474,
+        "failure_rate_pct": 45.4,
+        "avg_ticket_usd": 88.18
+      },
+      {
+        "device_type": "Mobile Web",
+        "payment_method": "PayPal Wallet",
+        "total_attempts": 993,
+        "succeeded_txns": 530,
+        "failed_txns": 446,
+        "failure_rate_pct": 44.91,
+        "avg_ticket_usd": 94.54
+      },
+      {
+        "device_type": "Desktop",
+        "payment_method": "Pay Later",
+        "total_attempts": 662,
+        "succeeded_txns": 357,
+        "failed_txns": 297,
+        "failure_rate_pct": 44.86,
+        "avg_ticket_usd": 98.92
+      },
+      {
+        "device_type": "Desktop",
+        "payment_method": "Bank Transfer",
+        "total_attempts": 473,
+        "succeeded_txns": 263,
+        "failed_txns": 205,
+        "failure_rate_pct": 43.34,
+        "avg_ticket_usd": 86.71
+      },
+      {
+        "device_type": "Mobile App",
+        "payment_method": "Card",
+        "total_attempts": 1819,
+        "succeeded_txns": 987,
+        "failed_txns": 786,
+        "failure_rate_pct": 43.21,
+        "avg_ticket_usd": 93.12
+      },
+      {
+        "device_type": "Mobile App",
+        "payment_method": "Pay Later",
+        "total_attempts": 1030,
+        "succeeded_txns": 571,
+        "failed_txns": 445,
+        "failure_rate_pct": 43.2,
+        "avg_ticket_usd": 96.78
+      },
+      {
+        "device_type": "Mobile App",
+        "payment_method": "PayPal Wallet",
+        "total_attempts": 2421,
+        "succeeded_txns": 1345,
+        "failed_txns": 1021,
+        "failure_rate_pct": 42.17,
+        "avg_ticket_usd": 90.48
+      },
+      {
+        "device_type": "Mobile Web",
+        "payment_method": "Pay Later",
+        "total_attempts": 370,
+        "succeeded_txns": 210,
+        "failed_txns": 154,
+        "failure_rate_pct": 41.62,
+        "avg_ticket_usd": 104.77
+      }
+    ],
+    "channel_mix": [
+      {
+        "campaign_id": "CMP-01",
+        "variant": "control",
+        "payment_method": "PayPal Wallet",
+        "txns": 529,
+        "method_share_pct": 47.27,
+        "gmv_usd": 46642.41,
+        "avg_ticket_usd": 88.17
+      },
+      {
+        "campaign_id": "CMP-01",
+        "variant": "control",
+        "payment_method": "Card",
+        "txns": 302,
+        "method_share_pct": 26.99,
+        "gmv_usd": 26095.78,
+        "avg_ticket_usd": 86.41
+      },
+      {
+        "campaign_id": "CMP-01",
+        "variant": "control",
+        "payment_method": "Pay Later",
+        "txns": 159,
+        "method_share_pct": 14.21,
+        "gmv_usd": 14038.78,
+        "avg_ticket_usd": 88.29
+      },
+      {
+        "campaign_id": "CMP-01",
+        "variant": "control",
+        "payment_method": "Bank Transfer",
+        "txns": 129,
+        "method_share_pct": 11.53,
+        "gmv_usd": 11085.04,
+        "avg_ticket_usd": 85.93
+      },
+      {
+        "campaign_id": "CMP-01",
+        "variant": "treatment",
+        "payment_method": "PayPal Wallet",
+        "txns": 595,
+        "method_share_pct": 44.64,
+        "gmv_usd": 53587.07,
+        "avg_ticket_usd": 90.06
+      },
+      {
+        "campaign_id": "CMP-01",
+        "variant": "treatment",
+        "payment_method": "Card",
+        "txns": 361,
+        "method_share_pct": 27.08,
+        "gmv_usd": 33376.68,
+        "avg_ticket_usd": 92.46
+      },
+      {
+        "campaign_id": "CMP-01",
+        "variant": "treatment",
+        "payment_method": "Pay Later",
+        "txns": 206,
+        "method_share_pct": 15.45,
+        "gmv_usd": 20150.9,
+        "avg_ticket_usd": 97.82
+      },
+      {
+        "campaign_id": "CMP-01",
+        "variant": "treatment",
+        "payment_method": "Bank Transfer",
+        "txns": 171,
+        "method_share_pct": 12.83,
+        "gmv_usd": 15830.17,
+        "avg_ticket_usd": 92.57
+      },
+      {
+        "campaign_id": "CMP-02",
+        "variant": "control",
+        "payment_method": "PayPal Wallet",
+        "txns": 201,
+        "method_share_pct": 37.64,
+        "gmv_usd": 25804.79,
+        "avg_ticket_usd": 128.38
+      },
+      {
+        "campaign_id": "CMP-02",
+        "variant": "control",
+        "payment_method": "Card",
+        "txns": 193,
+        "method_share_pct": 36.14,
+        "gmv_usd": 23333.21,
+        "avg_ticket_usd": 120.9
+      },
+      {
+        "campaign_id": "CMP-02",
+        "variant": "control",
+        "payment_method": "Pay Later",
+        "txns": 73,
+        "method_share_pct": 13.67,
+        "gmv_usd": 8696.65,
+        "avg_ticket_usd": 119.13
+      },
+      {
+        "campaign_id": "CMP-02",
+        "variant": "control",
+        "payment_method": "Bank Transfer",
+        "txns": 67,
+        "method_share_pct": 12.55,
+        "gmv_usd": 7944.16,
+        "avg_ticket_usd": 118.57
+      },
+      {
+        "campaign_id": "CMP-02",
+        "variant": "treatment",
+        "payment_method": "Pay Later",
+        "txns": 246,
+        "method_share_pct": 38.38,
+        "gmv_usd": 33304.11,
+        "avg_ticket_usd": 135.38
+      },
+      {
+        "campaign_id": "CMP-02",
+        "variant": "treatment",
+        "payment_method": "PayPal Wallet",
+        "txns": 188,
+        "method_share_pct": 29.33,
+        "gmv_usd": 23995.8,
+        "avg_ticket_usd": 127.64
+      },
+      {
+        "campaign_id": "CMP-02",
+        "variant": "treatment",
+        "payment_method": "Card",
+        "txns": 133,
+        "method_share_pct": 20.75,
+        "gmv_usd": 18373.17,
+        "avg_ticket_usd": 138.14
+      },
+      {
+        "campaign_id": "CMP-02",
+        "variant": "treatment",
+        "payment_method": "Bank Transfer",
+        "txns": 74,
+        "method_share_pct": 11.54,
+        "gmv_usd": 9465.52,
+        "avg_ticket_usd": 127.91
+      },
+      {
+        "campaign_id": "CMP-03",
+        "variant": "control",
+        "payment_method": "PayPal Wallet",
+        "txns": 149,
+        "method_share_pct": 37.16,
+        "gmv_usd": 9964.28,
+        "avg_ticket_usd": 66.87
+      },
+      {
+        "campaign_id": "CMP-03",
+        "variant": "control",
+        "payment_method": "Card",
+        "txns": 118,
+        "method_share_pct": 29.43,
+        "gmv_usd": 7605.17,
+        "avg_ticket_usd": 64.45
+      },
+      {
+        "campaign_id": "CMP-03",
+        "variant": "control",
+        "payment_method": "Pay Later",
+        "txns": 68,
+        "method_share_pct": 16.96,
+        "gmv_usd": 4433.23,
+        "avg_ticket_usd": 65.19
+      },
+      {
+        "campaign_id": "CMP-03",
+        "variant": "control",
+        "payment_method": "Bank Transfer",
+        "txns": 66,
+        "method_share_pct": 16.46,
+        "gmv_usd": 3897.18,
+        "avg_ticket_usd": 59.05
+      },
+      {
+        "campaign_id": "CMP-03",
+        "variant": "treatment",
+        "payment_method": "PayPal Wallet",
+        "txns": 194,
+        "method_share_pct": 39.35,
+        "gmv_usd": 13436.5,
+        "avg_ticket_usd": 69.26
+      },
+      {
+        "campaign_id": "CMP-03",
+        "variant": "treatment",
+        "payment_method": "Card",
+        "txns": 159,
+        "method_share_pct": 32.25,
+        "gmv_usd": 10893.32,
+        "avg_ticket_usd": 68.51
+      },
+      {
+        "campaign_id": "CMP-03",
+        "variant": "treatment",
+        "payment_method": "Pay Later",
+        "txns": 73,
+        "method_share_pct": 14.81,
+        "gmv_usd": 5019.67,
+        "avg_ticket_usd": 68.76
+      },
+      {
+        "campaign_id": "CMP-03",
+        "variant": "treatment",
+        "payment_method": "Bank Transfer",
+        "txns": 67,
+        "method_share_pct": 13.59,
+        "gmv_usd": 4324.72,
+        "avg_ticket_usd": 64.55
+      },
+      {
+        "campaign_id": "CMP-04",
+        "variant": "control",
+        "payment_method": "PayPal Wallet",
+        "txns": 45,
+        "method_share_pct": 35.43,
+        "gmv_usd": 6474.06,
+        "avg_ticket_usd": 143.87
+      },
+      {
+        "campaign_id": "CMP-04",
+        "variant": "control",
+        "payment_method": "Card",
+        "txns": 38,
+        "method_share_pct": 29.92,
+        "gmv_usd": 5465.22,
+        "avg_ticket_usd": 143.82
+      },
+      {
+        "campaign_id": "CMP-04",
+        "variant": "control",
+        "payment_method": "Pay Later",
+        "txns": 26,
+        "method_share_pct": 20.47,
+        "gmv_usd": 4054.33,
+        "avg_ticket_usd": 155.94
+      },
+      {
+        "campaign_id": "CMP-04",
+        "variant": "control",
+        "payment_method": "Bank Transfer",
+        "txns": 18,
+        "method_share_pct": 14.17,
+        "gmv_usd": 2551.49,
+        "avg_ticket_usd": 141.75
+      },
+      {
+        "campaign_id": "CMP-04",
+        "variant": "treatment",
+        "payment_method": "PayPal Wallet",
+        "txns": 72,
+        "method_share_pct": 48.32,
+        "gmv_usd": 10161.83,
+        "avg_ticket_usd": 141.14
+      },
+      {
+        "campaign_id": "CMP-04",
+        "variant": "treatment",
+        "payment_method": "Card",
+        "txns": 37,
+        "method_share_pct": 24.83,
+        "gmv_usd": 5504.4,
+        "avg_ticket_usd": 148.77
+      },
+      {
+        "campaign_id": "CMP-04",
+        "variant": "treatment",
+        "payment_method": "Pay Later",
+        "txns": 24,
+        "method_share_pct": 16.11,
+        "gmv_usd": 3967.1,
+        "avg_ticket_usd": 165.3
+      },
+      {
+        "campaign_id": "CMP-04",
+        "variant": "treatment",
+        "payment_method": "Bank Transfer",
+        "txns": 16,
+        "method_share_pct": 10.74,
+        "gmv_usd": 2599.98,
+        "avg_ticket_usd": 162.5
+      },
+      {
+        "campaign_id": "CMP-05",
+        "variant": "control",
+        "payment_method": "PayPal Wallet",
+        "txns": 354,
+        "method_share_pct": 37.74,
+        "gmv_usd": 25100.34,
+        "avg_ticket_usd": 70.9
+      },
+      {
+        "campaign_id": "CMP-05",
+        "variant": "control",
+        "payment_method": "Card",
+        "txns": 318,
+        "method_share_pct": 33.9,
+        "gmv_usd": 24113.67,
+        "avg_ticket_usd": 75.83
+      },
+      {
+        "campaign_id": "CMP-05",
+        "variant": "control",
+        "payment_method": "Pay Later",
+        "txns": 140,
+        "method_share_pct": 14.93,
+        "gmv_usd": 9650.01,
+        "avg_ticket_usd": 68.93
+      },
+      {
+        "campaign_id": "CMP-05",
+        "variant": "control",
+        "payment_method": "Bank Transfer",
+        "txns": 126,
+        "method_share_pct": 13.43,
+        "gmv_usd": 8906.13,
+        "avg_ticket_usd": 70.68
+      },
+      {
+        "campaign_id": "CMP-05",
+        "variant": "treatment",
+        "payment_method": "PayPal Wallet",
+        "txns": 284,
+        "method_share_pct": 36.98,
+        "gmv_usd": 21526.52,
+        "avg_ticket_usd": 75.8
+      },
+      {
+        "campaign_id": "CMP-05",
+        "variant": "treatment",
+        "payment_method": "Card",
+        "txns": 247,
+        "method_share_pct": 32.16,
+        "gmv_usd": 18503.83,
+        "avg_ticket_usd": 74.91
+      },
+      {
+        "campaign_id": "CMP-05",
+        "variant": "treatment",
+        "payment_method": "Pay Later",
+        "txns": 123,
+        "method_share_pct": 16.02,
+        "gmv_usd": 9263.66,
+        "avg_ticket_usd": 75.31
+      },
+      {
+        "campaign_id": "CMP-05",
+        "variant": "treatment",
+        "payment_method": "Bank Transfer",
+        "txns": 114,
+        "method_share_pct": 14.84,
+        "gmv_usd": 8004.61,
+        "avg_ticket_usd": 70.22
+      }
+    ]
+  },
   "sql_queries": {
     "campaign_kpis": {
       "title": "Campaign KPIs & ROAS",
@@ -4171,12 +5100,3478 @@
           "total_net_rev_usd": 11917.83
         }
       ]
+    },
+    "payment_method_performance": {
+      "title": "Payment Method Reliability & Fees",
+      "filename": "sql/07_payment_method_performance.sql",
+      "sql": "-- Payment Method Reliability, Volume & Processing Fee Economics\n-- Compatible with SQLite 3 and PostgreSQL\n\nSELECT\n    payment_method,\n    COUNT(*) AS total_attempts,\n    SUM(CASE WHEN transaction_status = 'succeeded' THEN 1 ELSE 0 END) AS succeeded_txns,\n    SUM(CASE WHEN transaction_status = 'failed' THEN 1 ELSE 0 END) AS failed_txns,\n    SUM(CASE WHEN transaction_status = 'declined' THEN 1 ELSE 0 END) AS declined_txns,\n    SUM(CASE WHEN transaction_status = 'refunded' THEN 1 ELSE 0 END) AS refunded_txns,\n    ROUND(100.0 * SUM(CASE WHEN transaction_status = 'succeeded' THEN 1 ELSE 0 END) / COUNT(*), 2) AS success_rate_pct,\n    ROUND(100.0 * SUM(CASE WHEN transaction_status IN ('failed', 'declined') THEN 1 ELSE 0 END) / COUNT(*), 2) AS failure_rate_pct,\n    ROUND(100.0 * SUM(CASE WHEN transaction_status = 'refunded' THEN 1 ELSE 0 END) / NULLIF(SUM(CASE WHEN transaction_status IN ('succeeded', 'refunded') THEN 1 ELSE 0 END), 0), 2) AS refund_rate_pct,\n    ROUND(SUM(CASE WHEN transaction_status = 'succeeded' THEN amount_usd ELSE 0 END), 2) AS succeeded_gmv_usd,\n    ROUND(AVG(CASE WHEN transaction_status = 'succeeded' THEN amount_usd END), 2) AS avg_ticket_usd,\n    ROUND(SUM(processing_fee_usd), 2) AS total_fees_usd\nFROM payment_transactions\nGROUP BY payment_method\nORDER BY succeeded_gmv_usd DESC;",
+      "columns": [
+        "payment_method",
+        "total_attempts",
+        "succeeded_txns",
+        "failed_txns",
+        "declined_txns",
+        "refunded_txns",
+        "success_rate_pct",
+        "failure_rate_pct",
+        "refund_rate_pct",
+        "succeeded_gmv_usd",
+        "avg_ticket_usd",
+        "total_fees_usd"
+      ],
+      "rows": [
+        {
+          "payment_method": "PayPal Wallet",
+          "total_attempts": 4809,
+          "succeeded_txns": 2611,
+          "failed_txns": 1244,
+          "declined_txns": 857,
+          "refunded_txns": 97,
+          "success_rate_pct": 54.29,
+          "failure_rate_pct": 43.69,
+          "refund_rate_pct": 3.58,
+          "succeeded_gmv_usd": 236693.6,
+          "avg_ticket_usd": 90.65,
+          "total_fees_usd": 6737.83
+        },
+        {
+          "payment_method": "Card",
+          "total_attempts": 3551,
+          "succeeded_txns": 1906,
+          "failed_txns": 690,
+          "declined_txns": 884,
+          "refunded_txns": 71,
+          "success_rate_pct": 53.68,
+          "failure_rate_pct": 44.33,
+          "refund_rate_pct": 3.59,
+          "succeeded_gmv_usd": 173264.45,
+          "avg_ticket_usd": 90.9,
+          "total_fees_usd": 5630.62
+        },
+        {
+          "payment_method": "Pay Later",
+          "total_attempts": 2062,
+          "succeeded_txns": 1138,
+          "failed_txns": 247,
+          "declined_txns": 649,
+          "refunded_txns": 28,
+          "success_rate_pct": 55.19,
+          "failure_rate_pct": 43.45,
+          "refund_rate_pct": 2.4,
+          "succeeded_gmv_usd": 112578.44,
+          "avg_ticket_usd": 98.93,
+          "total_fees_usd": 4028.75
+        },
+        {
+          "payment_method": "Bank Transfer",
+          "total_attempts": 1587,
+          "succeeded_txns": 848,
+          "failed_txns": 596,
+          "declined_txns": 124,
+          "refunded_txns": 19,
+          "success_rate_pct": 53.43,
+          "failure_rate_pct": 45.37,
+          "refund_rate_pct": 2.19,
+          "succeeded_gmv_usd": 74609.0,
+          "avg_ticket_usd": 87.98,
+          "total_fees_usd": 1113.5
+        }
+      ]
+    },
+    "payment_failure_reasons": {
+      "title": "Top Failure & Decline Reasons",
+      "filename": "sql/08_payment_failure_reasons.sql",
+      "sql": "-- Top Payment Failure & Decline Reasons with Revenue at Risk\n-- Compatible with SQLite 3 and PostgreSQL\n\nWITH failures AS (\n    SELECT\n        payment_method,\n        transaction_status,\n        COALESCE(failure_reason, 'Unknown') AS failure_reason,\n        amount_usd\n    FROM payment_transactions\n    WHERE transaction_status IN ('failed', 'declined')\n)\nSELECT\n    failure_reason,\n    transaction_status,\n    COUNT(*) AS failure_count,\n    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS share_of_failures_pct,\n    ROUND(SUM(amount_usd), 2) AS attempted_gmv_at_risk_usd,\n    ROUND(AVG(amount_usd), 2) AS avg_failed_amount_usd\nFROM failures\nGROUP BY failure_reason, transaction_status\nORDER BY failure_count DESC;",
+      "columns": [
+        "failure_reason",
+        "transaction_status",
+        "failure_count",
+        "share_of_failures_pct",
+        "attempted_gmv_at_risk_usd",
+        "avg_failed_amount_usd"
+      ],
+      "rows": [
+        {
+          "failure_reason": "Insufficient Funds",
+          "transaction_status": "failed",
+          "failure_count": 1783,
+          "share_of_failures_pct": 33.7,
+          "attempted_gmv_at_risk_usd": 146751.73,
+          "avg_failed_amount_usd": 82.31
+        },
+        {
+          "failure_reason": "Risk Hold",
+          "transaction_status": "declined",
+          "failure_count": 1254,
+          "share_of_failures_pct": 23.7,
+          "attempted_gmv_at_risk_usd": 103521.79,
+          "avg_failed_amount_usd": 82.55
+        },
+        {
+          "failure_reason": "Issuer Declined",
+          "transaction_status": "declined",
+          "failure_count": 1049,
+          "share_of_failures_pct": 19.83,
+          "attempted_gmv_at_risk_usd": 86439.0,
+          "avg_failed_amount_usd": 82.4
+        },
+        {
+          "failure_reason": "Network Timeout",
+          "transaction_status": "failed",
+          "failure_count": 801,
+          "share_of_failures_pct": 15.14,
+          "attempted_gmv_at_risk_usd": 65689.77,
+          "avg_failed_amount_usd": 82.01
+        },
+        {
+          "failure_reason": "Card Expired",
+          "transaction_status": "declined",
+          "failure_count": 211,
+          "share_of_failures_pct": 3.99,
+          "attempted_gmv_at_risk_usd": 16700.78,
+          "avg_failed_amount_usd": 79.15
+        },
+        {
+          "failure_reason": "3DS Auth Failed",
+          "transaction_status": "failed",
+          "failure_count": 193,
+          "share_of_failures_pct": 3.65,
+          "attempted_gmv_at_risk_usd": 16611.44,
+          "avg_failed_amount_usd": 86.07
+        }
+      ]
+    },
+    "retry_recovery_analysis": {
+      "title": "Retry Recovery Analysis",
+      "filename": "sql/09_retry_recovery_analysis.sql",
+      "sql": "-- Retry Recovery Analysis by Payment Method\n-- Measures how effectively retries recover initially failed/declined checkouts.\n\nSELECT\n    payment_method,\n    SUM(CASE WHEN is_retry = 0 THEN 1 ELSE 0 END) AS initial_attempts,\n    SUM(CASE WHEN is_retry = 1 THEN 1 ELSE 0 END) AS retry_attempts,\n    SUM(CASE WHEN is_retry = 1 AND transaction_status IN ('succeeded', 'refunded') THEN 1 ELSE 0 END) AS retry_recovered_txns,\n    ROUND(\n        100.0 * SUM(CASE WHEN is_retry = 1 AND transaction_status IN ('succeeded', 'refunded') THEN 1 ELSE 0 END)\n        / NULLIF(SUM(CASE WHEN is_retry = 1 THEN 1 ELSE 0 END), 0),\n        2\n    ) AS retry_recovery_rate_pct,\n    ROUND(\n        SUM(CASE WHEN is_retry = 1 AND transaction_status = 'succeeded' THEN amount_usd ELSE 0 END),\n        2\n    ) AS recovered_gmv_usd\nFROM payment_transactions\nGROUP BY payment_method\nORDER BY recovered_gmv_usd DESC;",
+      "columns": [
+        "payment_method",
+        "initial_attempts",
+        "retry_attempts",
+        "retry_recovered_txns",
+        "retry_recovery_rate_pct",
+        "recovered_gmv_usd"
+      ],
+      "rows": [
+        {
+          "payment_method": "PayPal Wallet",
+          "initial_attempts": 4099,
+          "retry_attempts": 710,
+          "retry_recovered_txns": 269,
+          "retry_recovery_rate_pct": 37.89,
+          "recovered_gmv_usd": 24015.76
+        },
+        {
+          "payment_method": "Card",
+          "initial_attempts": 2994,
+          "retry_attempts": 557,
+          "retry_recovered_txns": 192,
+          "retry_recovery_rate_pct": 34.47,
+          "recovered_gmv_usd": 16876.74
+        },
+        {
+          "payment_method": "Pay Later",
+          "initial_attempts": 1745,
+          "retry_attempts": 317,
+          "retry_recovered_txns": 132,
+          "retry_recovery_rate_pct": 41.64,
+          "recovered_gmv_usd": 12564.16
+        },
+        {
+          "payment_method": "Bank Transfer",
+          "initial_attempts": 1330,
+          "retry_attempts": 257,
+          "retry_recovered_txns": 87,
+          "retry_recovery_rate_pct": 33.85,
+          "recovered_gmv_usd": 7114.86
+        }
+      ]
+    },
+    "daily_rolling_7d_gmv": {
+      "title": "Daily & 7-Day Rolling GMV",
+      "filename": "sql/10_daily_rolling_7d_gmv.sql",
+      "sql": "-- Daily GMV, Succeeded Transactions & 7-Day Rolling Moving Average\n-- Uses window frame ROWS BETWEEN 6 PRECEDING AND CURRENT ROW\n\nWITH daily AS (\n    SELECT\n        transaction_date,\n        COUNT(*) AS total_attempts,\n        SUM(CASE WHEN transaction_status = 'succeeded' THEN 1 ELSE 0 END) AS succeeded_txns,\n        ROUND(SUM(CASE WHEN transaction_status = 'succeeded' THEN amount_usd ELSE 0 END), 2) AS daily_gmv_usd,\n        ROUND(100.0 * SUM(CASE WHEN transaction_status IN ('failed', 'declined') THEN 1 ELSE 0 END) / COUNT(*), 2) AS daily_failure_rate_pct\n    FROM payment_transactions\n    GROUP BY transaction_date\n)\nSELECT\n    transaction_date,\n    total_attempts,\n    succeeded_txns,\n    daily_gmv_usd,\n    ROUND(AVG(daily_gmv_usd) OVER (ORDER BY transaction_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW), 2) AS rolling_7d_avg_gmv_usd,\n    ROUND(SUM(daily_gmv_usd) OVER (ORDER BY transaction_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW), 2) AS cumulative_gmv_usd,\n    daily_failure_rate_pct\nFROM daily\nORDER BY transaction_date;",
+      "columns": [
+        "transaction_date",
+        "total_attempts",
+        "succeeded_txns",
+        "daily_gmv_usd",
+        "rolling_7d_avg_gmv_usd",
+        "cumulative_gmv_usd",
+        "daily_failure_rate_pct"
+      ],
+      "rows": [
+        {
+          "transaction_date": "2026-02-01",
+          "total_attempts": 427,
+          "succeeded_txns": 238,
+          "daily_gmv_usd": 22223.21,
+          "rolling_7d_avg_gmv_usd": 22223.21,
+          "cumulative_gmv_usd": 22223.21,
+          "daily_failure_rate_pct": 41.92
+        },
+        {
+          "transaction_date": "2026-02-02",
+          "total_attempts": 452,
+          "succeeded_txns": 248,
+          "daily_gmv_usd": 22647.21,
+          "rolling_7d_avg_gmv_usd": 22435.21,
+          "cumulative_gmv_usd": 44870.42,
+          "daily_failure_rate_pct": 42.92
+        },
+        {
+          "transaction_date": "2026-02-03",
+          "total_attempts": 426,
+          "succeeded_txns": 227,
+          "daily_gmv_usd": 20619.2,
+          "rolling_7d_avg_gmv_usd": 21829.87,
+          "cumulative_gmv_usd": 65489.62,
+          "daily_failure_rate_pct": 44.37
+        },
+        {
+          "transaction_date": "2026-02-04",
+          "total_attempts": 407,
+          "succeeded_txns": 216,
+          "daily_gmv_usd": 19021.22,
+          "rolling_7d_avg_gmv_usd": 21127.71,
+          "cumulative_gmv_usd": 84510.84,
+          "daily_failure_rate_pct": 45.45
+        },
+        {
+          "transaction_date": "2026-02-05",
+          "total_attempts": 421,
+          "succeeded_txns": 231,
+          "daily_gmv_usd": 21147.63,
+          "rolling_7d_avg_gmv_usd": 21131.69,
+          "cumulative_gmv_usd": 105658.47,
+          "daily_failure_rate_pct": 42.76
+        },
+        {
+          "transaction_date": "2026-02-06",
+          "total_attempts": 451,
+          "succeeded_txns": 236,
+          "daily_gmv_usd": 21500.72,
+          "rolling_7d_avg_gmv_usd": 21193.2,
+          "cumulative_gmv_usd": 127159.19,
+          "daily_failure_rate_pct": 45.45
+        },
+        {
+          "transaction_date": "2026-02-07",
+          "total_attempts": 407,
+          "succeeded_txns": 228,
+          "daily_gmv_usd": 21272.38,
+          "rolling_7d_avg_gmv_usd": 21204.51,
+          "cumulative_gmv_usd": 148431.57,
+          "daily_failure_rate_pct": 43.24
+        },
+        {
+          "transaction_date": "2026-02-08",
+          "total_attempts": 465,
+          "succeeded_txns": 253,
+          "daily_gmv_usd": 22919.42,
+          "rolling_7d_avg_gmv_usd": 21303.97,
+          "cumulative_gmv_usd": 171350.99,
+          "daily_failure_rate_pct": 43.01
+        },
+        {
+          "transaction_date": "2026-02-09",
+          "total_attempts": 456,
+          "succeeded_txns": 234,
+          "daily_gmv_usd": 21070.69,
+          "rolling_7d_avg_gmv_usd": 21078.75,
+          "cumulative_gmv_usd": 192421.68,
+          "daily_failure_rate_pct": 46.93
+        },
+        {
+          "transaction_date": "2026-02-10",
+          "total_attempts": 433,
+          "succeeded_txns": 236,
+          "daily_gmv_usd": 21808.51,
+          "rolling_7d_avg_gmv_usd": 21248.65,
+          "cumulative_gmv_usd": 214230.19,
+          "daily_failure_rate_pct": 44.34
+        },
+        {
+          "transaction_date": "2026-02-11",
+          "total_attempts": 426,
+          "succeeded_txns": 228,
+          "daily_gmv_usd": 22493.11,
+          "rolling_7d_avg_gmv_usd": 21744.64,
+          "cumulative_gmv_usd": 236723.3,
+          "daily_failure_rate_pct": 45.07
+        },
+        {
+          "transaction_date": "2026-02-12",
+          "total_attempts": 410,
+          "succeeded_txns": 225,
+          "daily_gmv_usd": 20005.68,
+          "rolling_7d_avg_gmv_usd": 21581.5,
+          "cumulative_gmv_usd": 256728.98,
+          "daily_failure_rate_pct": 43.9
+        },
+        {
+          "transaction_date": "2026-02-13",
+          "total_attempts": 431,
+          "succeeded_txns": 240,
+          "daily_gmv_usd": 23547.81,
+          "rolling_7d_avg_gmv_usd": 21873.94,
+          "cumulative_gmv_usd": 280276.79,
+          "daily_failure_rate_pct": 42.69
+        },
+        {
+          "transaction_date": "2026-02-14",
+          "total_attempts": 440,
+          "succeeded_txns": 244,
+          "daily_gmv_usd": 20751.34,
+          "rolling_7d_avg_gmv_usd": 21799.51,
+          "cumulative_gmv_usd": 301028.13,
+          "daily_failure_rate_pct": 43.41
+        },
+        {
+          "transaction_date": "2026-02-15",
+          "total_attempts": 439,
+          "succeeded_txns": 245,
+          "daily_gmv_usd": 22975.49,
+          "rolling_7d_avg_gmv_usd": 21807.52,
+          "cumulative_gmv_usd": 324003.62,
+          "daily_failure_rate_pct": 41.0
+        },
+        {
+          "transaction_date": "2026-02-16",
+          "total_attempts": 420,
+          "succeeded_txns": 223,
+          "daily_gmv_usd": 20621.9,
+          "rolling_7d_avg_gmv_usd": 21743.41,
+          "cumulative_gmv_usd": 344625.52,
+          "daily_failure_rate_pct": 45.95
+        },
+        {
+          "transaction_date": "2026-02-17",
+          "total_attempts": 444,
+          "succeeded_txns": 230,
+          "daily_gmv_usd": 21201.89,
+          "rolling_7d_avg_gmv_usd": 21656.75,
+          "cumulative_gmv_usd": 365827.41,
+          "daily_failure_rate_pct": 46.4
+        },
+        {
+          "transaction_date": "2026-02-18",
+          "total_attempts": 427,
+          "succeeded_txns": 223,
+          "daily_gmv_usd": 20033.29,
+          "rolling_7d_avg_gmv_usd": 21305.34,
+          "cumulative_gmv_usd": 385860.7,
+          "daily_failure_rate_pct": 45.9
+        },
+        {
+          "transaction_date": "2026-02-19",
+          "total_attempts": 388,
+          "succeeded_txns": 212,
+          "daily_gmv_usd": 20042.57,
+          "rolling_7d_avg_gmv_usd": 21310.61,
+          "cumulative_gmv_usd": 405903.27,
+          "daily_failure_rate_pct": 44.59
+        },
+        {
+          "transaction_date": "2026-02-20",
+          "total_attempts": 398,
+          "succeeded_txns": 218,
+          "daily_gmv_usd": 19664.7,
+          "rolling_7d_avg_gmv_usd": 20755.88,
+          "cumulative_gmv_usd": 425567.97,
+          "daily_failure_rate_pct": 43.97
+        },
+        {
+          "transaction_date": "2026-02-21",
+          "total_attempts": 434,
+          "succeeded_txns": 248,
+          "daily_gmv_usd": 23015.66,
+          "rolling_7d_avg_gmv_usd": 21079.36,
+          "cumulative_gmv_usd": 448583.63,
+          "daily_failure_rate_pct": 41.94
+        },
+        {
+          "transaction_date": "2026-02-22",
+          "total_attempts": 394,
+          "succeeded_txns": 226,
+          "daily_gmv_usd": 19676.38,
+          "rolling_7d_avg_gmv_usd": 20608.06,
+          "cumulative_gmv_usd": 468260.01,
+          "daily_failure_rate_pct": 41.12
+        },
+        {
+          "transaction_date": "2026-02-23",
+          "total_attempts": 428,
+          "succeeded_txns": 238,
+          "daily_gmv_usd": 22389.76,
+          "rolling_7d_avg_gmv_usd": 20860.61,
+          "cumulative_gmv_usd": 490649.77,
+          "daily_failure_rate_pct": 42.76
+        },
+        {
+          "transaction_date": "2026-02-24",
+          "total_attempts": 437,
+          "succeeded_txns": 231,
+          "daily_gmv_usd": 20572.33,
+          "rolling_7d_avg_gmv_usd": 20770.67,
+          "cumulative_gmv_usd": 511222.1,
+          "daily_failure_rate_pct": 44.39
+        },
+        {
+          "transaction_date": "2026-02-25",
+          "total_attempts": 428,
+          "succeeded_txns": 235,
+          "daily_gmv_usd": 21492.65,
+          "rolling_7d_avg_gmv_usd": 20979.15,
+          "cumulative_gmv_usd": 532714.75,
+          "daily_failure_rate_pct": 42.29
+        },
+        {
+          "transaction_date": "2026-02-26",
+          "total_attempts": 439,
+          "succeeded_txns": 237,
+          "daily_gmv_usd": 21138.35,
+          "rolling_7d_avg_gmv_usd": 21135.69,
+          "cumulative_gmv_usd": 553853.1,
+          "daily_failure_rate_pct": 43.96
+        },
+        {
+          "transaction_date": "2026-02-27",
+          "total_attempts": 446,
+          "succeeded_txns": 228,
+          "daily_gmv_usd": 22024.04,
+          "rolling_7d_avg_gmv_usd": 21472.74,
+          "cumulative_gmv_usd": 575877.14,
+          "daily_failure_rate_pct": 46.86
+        },
+        {
+          "transaction_date": "2026-02-28",
+          "total_attempts": 435,
+          "succeeded_txns": 225,
+          "daily_gmv_usd": 21268.35,
+          "rolling_7d_avg_gmv_usd": 21223.12,
+          "cumulative_gmv_usd": 597145.49,
+          "daily_failure_rate_pct": 46.67
+        }
+      ]
+    },
+    "rfm_segmentation": {
+      "title": "Customer RFM Segmentation (NTILE)",
+      "filename": "sql/11_rfm_segmentation.sql",
+      "sql": "-- Customer RFM Segmentation (Recency, Frequency, Monetary) using NTILE(4)\n-- Produces actionable wallet segments for targeted lifecycle marketing.\n\nWITH cust_txns AS (\n    SELECT\n        customer_id,\n        MAX(transaction_date) AS last_txn_date,\n        COUNT(*) AS frequency,\n        SUM(amount_usd) AS monetary_usd\n    FROM payment_transactions\n    WHERE transaction_status = 'succeeded'\n    GROUP BY customer_id\n),\nscored AS (\n    SELECT\n        customer_id,\n        last_txn_date,\n        frequency,\n        monetary_usd,\n        NTILE(4) OVER (ORDER BY last_txn_date ASC) AS r_score,\n        NTILE(4) OVER (ORDER BY frequency ASC) AS f_score,\n        NTILE(4) OVER (ORDER BY monetary_usd ASC) AS m_score\n    FROM cust_txns\n),\nlabeled AS (\n    SELECT\n        customer_id,\n        frequency,\n        monetary_usd,\n        r_score,\n        f_score,\n        m_score,\n        CASE\n            WHEN r_score = 4 AND m_score >= 3 THEN 'Champions'\n            WHEN r_score >= 3 AND m_score >= 3 THEN 'Loyal High-Value'\n            WHEN r_score >= 3 AND m_score <= 2 THEN 'Promising'\n            WHEN r_score = 2 AND m_score >= 3 THEN 'At Risk (High Value)'\n            ELSE 'Needs Reactivation'\n        END AS rfm_segment\n    FROM scored\n)\nSELECT\n    rfm_segment,\n    COUNT(*) AS customers,\n    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS share_pct,\n    ROUND(AVG(frequency), 2) AS avg_txns,\n    ROUND(AVG(monetary_usd), 2) AS avg_gmv_usd,\n    ROUND(SUM(monetary_usd), 2) AS total_gmv_usd\nFROM labeled\nGROUP BY rfm_segment\nORDER BY total_gmv_usd DESC;",
+      "columns": [
+        "rfm_segment",
+        "customers",
+        "share_pct",
+        "avg_txns",
+        "avg_gmv_usd",
+        "total_gmv_usd"
+      ],
+      "rows": [
+        {
+          "rfm_segment": "Needs Reactivation",
+          "customers": 2324,
+          "share_pct": 37.87,
+          "avg_txns": 1.02,
+          "avg_gmv_usd": 79.78,
+          "total_gmv_usd": 185404.46
+        },
+        {
+          "rfm_segment": "Champions",
+          "customers": 826,
+          "share_pct": 13.46,
+          "avg_txns": 1.19,
+          "avg_gmv_usd": 142.57,
+          "total_gmv_usd": 117760.58
+        },
+        {
+          "rfm_segment": "Loyal High-Value",
+          "customers": 780,
+          "share_pct": 12.71,
+          "avg_txns": 1.15,
+          "avg_gmv_usd": 141.15,
+          "total_gmv_usd": 110099.39
+        },
+        {
+          "rfm_segment": "At Risk (High Value)",
+          "customers": 745,
+          "share_pct": 12.14,
+          "avg_txns": 1.06,
+          "avg_gmv_usd": 134.23,
+          "total_gmv_usd": 99999.71
+        },
+        {
+          "rfm_segment": "Promising",
+          "customers": 1462,
+          "share_pct": 23.82,
+          "avg_txns": 1.01,
+          "avg_gmv_usd": 57.37,
+          "total_gmv_usd": 83881.35
+        }
+      ]
+    },
+    "channel_payment_mix": {
+      "title": "Payment Method Mix by Variant",
+      "filename": "sql/12_channel_payment_mix.sql",
+      "sql": "-- Payment Method Mix by Campaign & Experiment Variant\n-- Highlights Pay Later adoption shift in CMP-02 (Pay Later Reminder Email).\n\nWITH mix AS (\n    SELECT\n        pt.campaign_id,\n        ea.variant,\n        pt.payment_method,\n        COUNT(*) AS txns,\n        SUM(pt.amount_usd) AS gmv_usd\n    FROM payment_transactions pt\n    JOIN experiment_assignments ea ON ea.assignment_id = pt.assignment_id\n    WHERE pt.transaction_status = 'succeeded'\n    GROUP BY pt.campaign_id, ea.variant, pt.payment_method\n)\nSELECT\n    campaign_id,\n    variant,\n    payment_method,\n    txns,\n    ROUND(100.0 * txns / SUM(txns) OVER (PARTITION BY campaign_id, variant), 2) AS method_share_pct,\n    ROUND(gmv_usd, 2) AS gmv_usd,\n    ROUND(gmv_usd / NULLIF(txns, 0), 2) AS avg_ticket_usd\nFROM mix\nORDER BY campaign_id, variant, method_share_pct DESC;",
+      "columns": [
+        "campaign_id",
+        "variant",
+        "payment_method",
+        "txns",
+        "method_share_pct",
+        "gmv_usd",
+        "avg_ticket_usd"
+      ],
+      "rows": [
+        {
+          "campaign_id": "CMP-01",
+          "variant": "control",
+          "payment_method": "PayPal Wallet",
+          "txns": 529,
+          "method_share_pct": 47.27,
+          "gmv_usd": 46642.41,
+          "avg_ticket_usd": 88.17
+        },
+        {
+          "campaign_id": "CMP-01",
+          "variant": "control",
+          "payment_method": "Card",
+          "txns": 302,
+          "method_share_pct": 26.99,
+          "gmv_usd": 26095.78,
+          "avg_ticket_usd": 86.41
+        },
+        {
+          "campaign_id": "CMP-01",
+          "variant": "control",
+          "payment_method": "Pay Later",
+          "txns": 159,
+          "method_share_pct": 14.21,
+          "gmv_usd": 14038.78,
+          "avg_ticket_usd": 88.29
+        },
+        {
+          "campaign_id": "CMP-01",
+          "variant": "control",
+          "payment_method": "Bank Transfer",
+          "txns": 129,
+          "method_share_pct": 11.53,
+          "gmv_usd": 11085.04,
+          "avg_ticket_usd": 85.93
+        },
+        {
+          "campaign_id": "CMP-01",
+          "variant": "treatment",
+          "payment_method": "PayPal Wallet",
+          "txns": 595,
+          "method_share_pct": 44.64,
+          "gmv_usd": 53587.07,
+          "avg_ticket_usd": 90.06
+        },
+        {
+          "campaign_id": "CMP-01",
+          "variant": "treatment",
+          "payment_method": "Card",
+          "txns": 361,
+          "method_share_pct": 27.08,
+          "gmv_usd": 33376.68,
+          "avg_ticket_usd": 92.46
+        },
+        {
+          "campaign_id": "CMP-01",
+          "variant": "treatment",
+          "payment_method": "Pay Later",
+          "txns": 206,
+          "method_share_pct": 15.45,
+          "gmv_usd": 20150.9,
+          "avg_ticket_usd": 97.82
+        },
+        {
+          "campaign_id": "CMP-01",
+          "variant": "treatment",
+          "payment_method": "Bank Transfer",
+          "txns": 171,
+          "method_share_pct": 12.83,
+          "gmv_usd": 15830.17,
+          "avg_ticket_usd": 92.57
+        },
+        {
+          "campaign_id": "CMP-02",
+          "variant": "control",
+          "payment_method": "PayPal Wallet",
+          "txns": 201,
+          "method_share_pct": 37.64,
+          "gmv_usd": 25804.79,
+          "avg_ticket_usd": 128.38
+        },
+        {
+          "campaign_id": "CMP-02",
+          "variant": "control",
+          "payment_method": "Card",
+          "txns": 193,
+          "method_share_pct": 36.14,
+          "gmv_usd": 23333.21,
+          "avg_ticket_usd": 120.9
+        },
+        {
+          "campaign_id": "CMP-02",
+          "variant": "control",
+          "payment_method": "Pay Later",
+          "txns": 73,
+          "method_share_pct": 13.67,
+          "gmv_usd": 8696.65,
+          "avg_ticket_usd": 119.13
+        },
+        {
+          "campaign_id": "CMP-02",
+          "variant": "control",
+          "payment_method": "Bank Transfer",
+          "txns": 67,
+          "method_share_pct": 12.55,
+          "gmv_usd": 7944.16,
+          "avg_ticket_usd": 118.57
+        },
+        {
+          "campaign_id": "CMP-02",
+          "variant": "treatment",
+          "payment_method": "Pay Later",
+          "txns": 246,
+          "method_share_pct": 38.38,
+          "gmv_usd": 33304.11,
+          "avg_ticket_usd": 135.38
+        },
+        {
+          "campaign_id": "CMP-02",
+          "variant": "treatment",
+          "payment_method": "PayPal Wallet",
+          "txns": 188,
+          "method_share_pct": 29.33,
+          "gmv_usd": 23995.8,
+          "avg_ticket_usd": 127.64
+        },
+        {
+          "campaign_id": "CMP-02",
+          "variant": "treatment",
+          "payment_method": "Card",
+          "txns": 133,
+          "method_share_pct": 20.75,
+          "gmv_usd": 18373.17,
+          "avg_ticket_usd": 138.14
+        },
+        {
+          "campaign_id": "CMP-02",
+          "variant": "treatment",
+          "payment_method": "Bank Transfer",
+          "txns": 74,
+          "method_share_pct": 11.54,
+          "gmv_usd": 9465.52,
+          "avg_ticket_usd": 127.91
+        },
+        {
+          "campaign_id": "CMP-03",
+          "variant": "control",
+          "payment_method": "PayPal Wallet",
+          "txns": 149,
+          "method_share_pct": 37.16,
+          "gmv_usd": 9964.28,
+          "avg_ticket_usd": 66.87
+        },
+        {
+          "campaign_id": "CMP-03",
+          "variant": "control",
+          "payment_method": "Card",
+          "txns": 118,
+          "method_share_pct": 29.43,
+          "gmv_usd": 7605.17,
+          "avg_ticket_usd": 64.45
+        },
+        {
+          "campaign_id": "CMP-03",
+          "variant": "control",
+          "payment_method": "Pay Later",
+          "txns": 68,
+          "method_share_pct": 16.96,
+          "gmv_usd": 4433.23,
+          "avg_ticket_usd": 65.19
+        },
+        {
+          "campaign_id": "CMP-03",
+          "variant": "control",
+          "payment_method": "Bank Transfer",
+          "txns": 66,
+          "method_share_pct": 16.46,
+          "gmv_usd": 3897.18,
+          "avg_ticket_usd": 59.05
+        },
+        {
+          "campaign_id": "CMP-03",
+          "variant": "treatment",
+          "payment_method": "PayPal Wallet",
+          "txns": 194,
+          "method_share_pct": 39.35,
+          "gmv_usd": 13436.5,
+          "avg_ticket_usd": 69.26
+        },
+        {
+          "campaign_id": "CMP-03",
+          "variant": "treatment",
+          "payment_method": "Card",
+          "txns": 159,
+          "method_share_pct": 32.25,
+          "gmv_usd": 10893.32,
+          "avg_ticket_usd": 68.51
+        },
+        {
+          "campaign_id": "CMP-03",
+          "variant": "treatment",
+          "payment_method": "Pay Later",
+          "txns": 73,
+          "method_share_pct": 14.81,
+          "gmv_usd": 5019.67,
+          "avg_ticket_usd": 68.76
+        },
+        {
+          "campaign_id": "CMP-03",
+          "variant": "treatment",
+          "payment_method": "Bank Transfer",
+          "txns": 67,
+          "method_share_pct": 13.59,
+          "gmv_usd": 4324.72,
+          "avg_ticket_usd": 64.55
+        },
+        {
+          "campaign_id": "CMP-04",
+          "variant": "control",
+          "payment_method": "PayPal Wallet",
+          "txns": 45,
+          "method_share_pct": 35.43,
+          "gmv_usd": 6474.06,
+          "avg_ticket_usd": 143.87
+        },
+        {
+          "campaign_id": "CMP-04",
+          "variant": "control",
+          "payment_method": "Card",
+          "txns": 38,
+          "method_share_pct": 29.92,
+          "gmv_usd": 5465.22,
+          "avg_ticket_usd": 143.82
+        },
+        {
+          "campaign_id": "CMP-04",
+          "variant": "control",
+          "payment_method": "Pay Later",
+          "txns": 26,
+          "method_share_pct": 20.47,
+          "gmv_usd": 4054.33,
+          "avg_ticket_usd": 155.94
+        },
+        {
+          "campaign_id": "CMP-04",
+          "variant": "control",
+          "payment_method": "Bank Transfer",
+          "txns": 18,
+          "method_share_pct": 14.17,
+          "gmv_usd": 2551.49,
+          "avg_ticket_usd": 141.75
+        },
+        {
+          "campaign_id": "CMP-04",
+          "variant": "treatment",
+          "payment_method": "PayPal Wallet",
+          "txns": 72,
+          "method_share_pct": 48.32,
+          "gmv_usd": 10161.83,
+          "avg_ticket_usd": 141.14
+        },
+        {
+          "campaign_id": "CMP-04",
+          "variant": "treatment",
+          "payment_method": "Card",
+          "txns": 37,
+          "method_share_pct": 24.83,
+          "gmv_usd": 5504.4,
+          "avg_ticket_usd": 148.77
+        },
+        {
+          "campaign_id": "CMP-04",
+          "variant": "treatment",
+          "payment_method": "Pay Later",
+          "txns": 24,
+          "method_share_pct": 16.11,
+          "gmv_usd": 3967.1,
+          "avg_ticket_usd": 165.3
+        },
+        {
+          "campaign_id": "CMP-04",
+          "variant": "treatment",
+          "payment_method": "Bank Transfer",
+          "txns": 16,
+          "method_share_pct": 10.74,
+          "gmv_usd": 2599.98,
+          "avg_ticket_usd": 162.5
+        },
+        {
+          "campaign_id": "CMP-05",
+          "variant": "control",
+          "payment_method": "PayPal Wallet",
+          "txns": 354,
+          "method_share_pct": 37.74,
+          "gmv_usd": 25100.34,
+          "avg_ticket_usd": 70.9
+        },
+        {
+          "campaign_id": "CMP-05",
+          "variant": "control",
+          "payment_method": "Card",
+          "txns": 318,
+          "method_share_pct": 33.9,
+          "gmv_usd": 24113.67,
+          "avg_ticket_usd": 75.83
+        },
+        {
+          "campaign_id": "CMP-05",
+          "variant": "control",
+          "payment_method": "Pay Later",
+          "txns": 140,
+          "method_share_pct": 14.93,
+          "gmv_usd": 9650.01,
+          "avg_ticket_usd": 68.93
+        },
+        {
+          "campaign_id": "CMP-05",
+          "variant": "control",
+          "payment_method": "Bank Transfer",
+          "txns": 126,
+          "method_share_pct": 13.43,
+          "gmv_usd": 8906.13,
+          "avg_ticket_usd": 70.68
+        },
+        {
+          "campaign_id": "CMP-05",
+          "variant": "treatment",
+          "payment_method": "PayPal Wallet",
+          "txns": 284,
+          "method_share_pct": 36.98,
+          "gmv_usd": 21526.52,
+          "avg_ticket_usd": 75.8
+        },
+        {
+          "campaign_id": "CMP-05",
+          "variant": "treatment",
+          "payment_method": "Card",
+          "txns": 247,
+          "method_share_pct": 32.16,
+          "gmv_usd": 18503.83,
+          "avg_ticket_usd": 74.91
+        },
+        {
+          "campaign_id": "CMP-05",
+          "variant": "treatment",
+          "payment_method": "Pay Later",
+          "txns": 123,
+          "method_share_pct": 16.02,
+          "gmv_usd": 9263.66,
+          "avg_ticket_usd": 75.31
+        },
+        {
+          "campaign_id": "CMP-05",
+          "variant": "treatment",
+          "payment_method": "Bank Transfer",
+          "txns": 114,
+          "method_share_pct": 14.84,
+          "gmv_usd": 8004.61,
+          "avg_ticket_usd": 70.22
+        }
+      ]
+    },
+    "refund_rate_by_campaign": {
+      "title": "Refund Rate by Campaign",
+      "filename": "sql/13_refund_rate_by_campaign.sql",
+      "sql": "-- Refund Rate & Net Retained GMV by Campaign and Variant\n\nSELECT\n    pt.campaign_id,\n    c.short_name,\n    ea.variant,\n    SUM(CASE WHEN pt.transaction_status IN ('succeeded', 'refunded') THEN 1 ELSE 0 END) AS gross_completed_txns,\n    SUM(CASE WHEN pt.transaction_status = 'refunded' THEN 1 ELSE 0 END) AS refunded_txns,\n    ROUND(\n        100.0 * SUM(CASE WHEN pt.transaction_status = 'refunded' THEN 1 ELSE 0 END)\n        / NULLIF(SUM(CASE WHEN pt.transaction_status IN ('succeeded', 'refunded') THEN 1 ELSE 0 END), 0),\n        2\n    ) AS refund_rate_pct,\n    ROUND(SUM(CASE WHEN pt.transaction_status = 'refunded' THEN pt.amount_usd ELSE 0 END), 2) AS refunded_gmv_usd,\n    ROUND(SUM(CASE WHEN pt.transaction_status = 'succeeded' THEN pt.amount_usd ELSE 0 END), 2) AS net_retained_gmv_usd\nFROM payment_transactions pt\nJOIN experiment_assignments ea ON ea.assignment_id = pt.assignment_id\nJOIN campaigns c ON c.campaign_id = pt.campaign_id\nGROUP BY pt.campaign_id, c.short_name, ea.variant\nORDER BY pt.campaign_id, ea.variant;",
+      "columns": [
+        "campaign_id",
+        "short_name",
+        "variant",
+        "gross_completed_txns",
+        "refunded_txns",
+        "refund_rate_pct",
+        "refunded_gmv_usd",
+        "net_retained_gmv_usd"
+      ],
+      "rows": [
+        {
+          "campaign_id": "CMP-01",
+          "short_name": "Checkout Cashback",
+          "variant": "control",
+          "gross_completed_txns": 1150,
+          "refunded_txns": 31,
+          "refund_rate_pct": 2.7,
+          "refunded_gmv_usd": 2511.4,
+          "net_retained_gmv_usd": 97862.01
+        },
+        {
+          "campaign_id": "CMP-01",
+          "short_name": "Checkout Cashback",
+          "variant": "treatment",
+          "gross_completed_txns": 1376,
+          "refunded_txns": 43,
+          "refund_rate_pct": 3.13,
+          "refunded_gmv_usd": 3845.45,
+          "net_retained_gmv_usd": 122944.82
+        },
+        {
+          "campaign_id": "CMP-02",
+          "short_name": "Pay Later Email",
+          "variant": "control",
+          "gross_completed_txns": 551,
+          "refunded_txns": 17,
+          "refund_rate_pct": 3.09,
+          "refunded_gmv_usd": 1898.54,
+          "net_retained_gmv_usd": 65778.81
+        },
+        {
+          "campaign_id": "CMP-02",
+          "short_name": "Pay Later Email",
+          "variant": "treatment",
+          "gross_completed_txns": 664,
+          "refunded_txns": 23,
+          "refund_rate_pct": 3.46,
+          "refunded_gmv_usd": 3395.67,
+          "net_retained_gmv_usd": 85138.6
+        },
+        {
+          "campaign_id": "CMP-03",
+          "short_name": "Push Re-engage",
+          "variant": "control",
+          "gross_completed_txns": 412,
+          "refunded_txns": 11,
+          "refund_rate_pct": 2.67,
+          "refunded_gmv_usd": 723.08,
+          "net_retained_gmv_usd": 25899.86
+        },
+        {
+          "campaign_id": "CMP-03",
+          "short_name": "Push Re-engage",
+          "variant": "treatment",
+          "gross_completed_txns": 511,
+          "refunded_txns": 18,
+          "refund_rate_pct": 3.52,
+          "refunded_gmv_usd": 1200.81,
+          "net_retained_gmv_usd": 33674.21
+        },
+        {
+          "campaign_id": "CMP-04",
+          "short_name": "Merchant Referral",
+          "variant": "control",
+          "gross_completed_txns": 132,
+          "refunded_txns": 5,
+          "refund_rate_pct": 3.79,
+          "refunded_gmv_usd": 755.07,
+          "net_retained_gmv_usd": 18545.1
+        },
+        {
+          "campaign_id": "CMP-04",
+          "short_name": "Merchant Referral",
+          "variant": "treatment",
+          "gross_completed_txns": 154,
+          "refunded_txns": 5,
+          "refund_rate_pct": 3.25,
+          "refunded_gmv_usd": 568.77,
+          "net_retained_gmv_usd": 22233.31
+        },
+        {
+          "campaign_id": "CMP-05",
+          "short_name": "Rewards Onboarding",
+          "variant": "control",
+          "gross_completed_txns": 970,
+          "refunded_txns": 32,
+          "refund_rate_pct": 3.3,
+          "refunded_gmv_usd": 2720.46,
+          "net_retained_gmv_usd": 67770.15
+        },
+        {
+          "campaign_id": "CMP-05",
+          "short_name": "Rewards Onboarding",
+          "variant": "treatment",
+          "gross_completed_txns": 798,
+          "refunded_txns": 30,
+          "refund_rate_pct": 3.76,
+          "refunded_gmv_usd": 2175.43,
+          "net_retained_gmv_usd": 57298.62
+        }
+      ]
+    },
+    "promo_cannibalization": {
+      "title": "Promo Efficiency by Tier",
+      "filename": "sql/14_promo_cannibalization.sql",
+      "sql": "-- Promotional Discount Efficiency & Cannibalization Proxy by Customer Tier\n\nSELECT\n    cu.customer_tier,\n    ce.campaign_id,\n    SUM(ce.converted) AS conversions,\n    ROUND(SUM(ce.order_value_usd), 2) AS gmv_usd,\n    ROUND(SUM(ce.discount_usd), 2) AS promo_cost_usd,\n    ROUND(SUM(ce.net_revenue_usd), 2) AS net_revenue_usd,\n    ROUND(100.0 * SUM(ce.discount_usd) / NULLIF(SUM(ce.order_value_usd), 0), 2) AS discount_to_gmv_pct,\n    ROUND(SUM(ce.net_revenue_usd) / NULLIF(SUM(ce.converted), 0), 2) AS net_margin_per_order_usd\nFROM conversion_events ce\nJOIN customers cu ON cu.customer_id = ce.customer_id\nWHERE ce.converted = 1\nGROUP BY cu.customer_tier, ce.campaign_id\nORDER BY ce.campaign_id, net_margin_per_order_usd DESC;",
+      "columns": [
+        "customer_tier",
+        "campaign_id",
+        "conversions",
+        "gmv_usd",
+        "promo_cost_usd",
+        "net_revenue_usd",
+        "discount_to_gmv_pct",
+        "net_margin_per_order_usd"
+      ],
+      "rows": [
+        {
+          "customer_tier": "Power User",
+          "campaign_id": "CMP-01",
+          "conversions": 737,
+          "gmv_usd": 82356.17,
+          "promo_cost_usd": 1063.3,
+          "net_revenue_usd": 10320.77,
+          "discount_to_gmv_pct": 1.29,
+          "net_margin_per_order_usd": 14.0
+        },
+        {
+          "customer_tier": "Occasional",
+          "campaign_id": "CMP-01",
+          "conversions": 1074,
+          "gmv_usd": 95106.04,
+          "promo_cost_usd": 1376.9,
+          "net_revenue_usd": 14265.91,
+          "discount_to_gmv_pct": 1.45,
+          "net_margin_per_order_usd": 13.28
+        },
+        {
+          "customer_tier": "New",
+          "campaign_id": "CMP-01",
+          "conversions": 715,
+          "gmv_usd": 49701.47,
+          "promo_cost_usd": 931.0,
+          "net_revenue_usd": 8965.64,
+          "discount_to_gmv_pct": 1.87,
+          "net_margin_per_order_usd": 12.54
+        },
+        {
+          "customer_tier": "Power User",
+          "campaign_id": "CMP-02",
+          "conversions": 337,
+          "gmv_usd": 52315.72,
+          "promo_cost_usd": 149.6,
+          "net_revenue_usd": 6597.18,
+          "discount_to_gmv_pct": 0.29,
+          "net_margin_per_order_usd": 19.58
+        },
+        {
+          "customer_tier": "Occasional",
+          "campaign_id": "CMP-02",
+          "conversions": 524,
+          "gmv_usd": 66351.11,
+          "promo_cost_usd": 220.0,
+          "net_revenue_usd": 9640.74,
+          "discount_to_gmv_pct": 0.33,
+          "net_margin_per_order_usd": 18.4
+        },
+        {
+          "customer_tier": "New",
+          "campaign_id": "CMP-02",
+          "conversions": 354,
+          "gmv_usd": 37544.79,
+          "promo_cost_usd": 161.6,
+          "net_revenue_usd": 6194.29,
+          "discount_to_gmv_pct": 0.43,
+          "net_margin_per_order_usd": 17.5
+        },
+        {
+          "customer_tier": "New",
+          "campaign_id": "CMP-03",
+          "conversions": 190,
+          "gmv_usd": 10086.57,
+          "promo_cost_usd": 265.0,
+          "net_revenue_usd": 1950.06,
+          "discount_to_gmv_pct": 2.63,
+          "net_margin_per_order_usd": 10.26
+        },
+        {
+          "customer_tier": "Occasional",
+          "campaign_id": "CMP-03",
+          "conversions": 382,
+          "gmv_usd": 24798.8,
+          "promo_cost_usd": 975.0,
+          "net_revenue_usd": 3636.49,
+          "discount_to_gmv_pct": 3.93,
+          "net_margin_per_order_usd": 9.52
+        },
+        {
+          "customer_tier": "Power User",
+          "campaign_id": "CMP-03",
+          "conversions": 351,
+          "gmv_usd": 26612.59,
+          "promo_cost_usd": 1315.0,
+          "net_revenue_usd": 3056.23,
+          "discount_to_gmv_pct": 4.94,
+          "net_margin_per_order_usd": 8.71
+        },
+        {
+          "customer_tier": "Power User",
+          "campaign_id": "CMP-04",
+          "conversions": 84,
+          "gmv_usd": 14632.66,
+          "promo_cost_usd": 1100.0,
+          "net_revenue_usd": 1181.87,
+          "discount_to_gmv_pct": 7.52,
+          "net_margin_per_order_usd": 14.07
+        },
+        {
+          "customer_tier": "Occasional",
+          "campaign_id": "CMP-04",
+          "conversions": 124,
+          "gmv_usd": 17536.06,
+          "promo_cost_usd": 1540.0,
+          "net_revenue_usd": 1649.59,
+          "discount_to_gmv_pct": 8.78,
+          "net_margin_per_order_usd": 13.3
+        },
+        {
+          "customer_tier": "New",
+          "campaign_id": "CMP-04",
+          "conversions": 78,
+          "gmv_usd": 9933.53,
+          "promo_cost_usd": 990.0,
+          "net_revenue_usd": 968.06,
+          "discount_to_gmv_pct": 9.97,
+          "net_margin_per_order_usd": 12.41
+        },
+        {
+          "customer_tier": "Power User",
+          "campaign_id": "CMP-05",
+          "conversions": 506,
+          "gmv_usd": 46185.38,
+          "promo_cost_usd": 258.5,
+          "net_revenue_usd": 6717.32,
+          "discount_to_gmv_pct": 0.56,
+          "net_margin_per_order_usd": 13.28
+        },
+        {
+          "customer_tier": "Occasional",
+          "campaign_id": "CMP-05",
+          "conversions": 780,
+          "gmv_usd": 55613.87,
+          "promo_cost_usd": 392.7,
+          "net_revenue_usd": 9799.39,
+          "discount_to_gmv_pct": 0.71,
+          "net_margin_per_order_usd": 12.56
+        },
+        {
+          "customer_tier": "New",
+          "campaign_id": "CMP-05",
+          "conversions": 482,
+          "gmv_usd": 28165.41,
+          "promo_cost_usd": 226.6,
+          "net_revenue_usd": 5848.42,
+          "discount_to_gmv_pct": 0.8,
+          "net_margin_per_order_usd": 12.13
+        }
+      ]
+    },
+    "high_value_customers": {
+      "title": "Top 25 High-Value Customers",
+      "filename": "sql/15_high_value_customers.sql",
+      "sql": "-- Top 25 Customers by Total Net Revenue & Completed Transactions\n\nWITH customer_ltv AS (\n    SELECT\n        cu.customer_id,\n        cu.region,\n        cu.device_type,\n        cu.customer_tier,\n        cu.acquisition_src,\n        COUNT(DISTINCT ce.campaign_id) AS campaigns_touched,\n        SUM(ce.converted) AS completed_orders,\n        ROUND(SUM(ce.order_value_usd), 2) AS total_gmv_usd,\n        ROUND(SUM(ce.net_revenue_usd), 2) AS total_net_revenue_usd\n    FROM customers cu\n    JOIN conversion_events ce ON ce.customer_id = cu.customer_id\n    WHERE ce.converted = 1\n    GROUP BY cu.customer_id, cu.region, cu.device_type, cu.customer_tier, cu.acquisition_src\n),\nranked AS (\n    SELECT\n        *,\n        DENSE_RANK() OVER (ORDER BY total_net_revenue_usd DESC) AS revenue_rank\n    FROM customer_ltv\n)\nSELECT *\nFROM ranked\nWHERE revenue_rank <= 25\nORDER BY revenue_rank, customer_id;",
+      "columns": [
+        "customer_id",
+        "region",
+        "device_type",
+        "customer_tier",
+        "acquisition_src",
+        "campaigns_touched",
+        "completed_orders",
+        "total_gmv_usd",
+        "total_net_revenue_usd",
+        "revenue_rank"
+      ],
+      "rows": [
+        {
+          "customer_id": 111065,
+          "region": "North America",
+          "device_type": "Mobile Web",
+          "customer_tier": "Power User",
+          "acquisition_src": "Partner",
+          "campaigns_touched": 3,
+          "completed_orders": 3,
+          "total_gmv_usd": 537.52,
+          "total_net_revenue_usd": 52.15,
+          "revenue_rank": 1
+        },
+        {
+          "customer_id": 136603,
+          "region": "North America",
+          "device_type": "Desktop",
+          "customer_tier": "New",
+          "acquisition_src": "Partner",
+          "campaigns_touched": 3,
+          "completed_orders": 3,
+          "total_gmv_usd": 232.75,
+          "total_net_revenue_usd": 44.16,
+          "revenue_rank": 2
+        },
+        {
+          "customer_id": 120057,
+          "region": "North America",
+          "device_type": "Mobile App",
+          "customer_tier": "Occasional",
+          "acquisition_src": "Paid Search",
+          "campaigns_touched": 3,
+          "completed_orders": 3,
+          "total_gmv_usd": 328.77,
+          "total_net_revenue_usd": 42.27,
+          "revenue_rank": 3
+        },
+        {
+          "customer_id": 100011,
+          "region": "APAC",
+          "device_type": "Mobile Web",
+          "customer_tier": "Power User",
+          "acquisition_src": "Partner",
+          "campaigns_touched": 3,
+          "completed_orders": 3,
+          "total_gmv_usd": 403.41,
+          "total_net_revenue_usd": 41.97,
+          "revenue_rank": 4
+        },
+        {
+          "customer_id": 115779,
+          "region": "LATAM",
+          "device_type": "Mobile App",
+          "customer_tier": "Power User",
+          "acquisition_src": "Email",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 472.67,
+          "total_net_revenue_usd": 41.3,
+          "revenue_rank": 5
+        },
+        {
+          "customer_id": 132328,
+          "region": "North America",
+          "device_type": "Mobile App",
+          "customer_tier": "Power User",
+          "acquisition_src": "Paid Search",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 487.3,
+          "total_net_revenue_usd": 41.02,
+          "revenue_rank": 6
+        },
+        {
+          "customer_id": 118468,
+          "region": "APAC",
+          "device_type": "Desktop",
+          "customer_tier": "Occasional",
+          "acquisition_src": "Email",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 383.16,
+          "total_net_revenue_usd": 39.59,
+          "revenue_rank": 7
+        },
+        {
+          "customer_id": 127359,
+          "region": "North America",
+          "device_type": "Mobile Web",
+          "customer_tier": "Power User",
+          "acquisition_src": "Paid Search",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 350.31,
+          "total_net_revenue_usd": 38.91,
+          "revenue_rank": 8
+        },
+        {
+          "customer_id": 120606,
+          "region": "Europe",
+          "device_type": "Mobile Web",
+          "customer_tier": "Power User",
+          "acquisition_src": "Email",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 407.31,
+          "total_net_revenue_usd": 38.72,
+          "revenue_rank": 9
+        },
+        {
+          "customer_id": 129526,
+          "region": "Europe",
+          "device_type": "Mobile App",
+          "customer_tier": "Power User",
+          "acquisition_src": "Organic",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 517.63,
+          "total_net_revenue_usd": 38.48,
+          "revenue_rank": 10
+        },
+        {
+          "customer_id": 102818,
+          "region": "North America",
+          "device_type": "Mobile App",
+          "customer_tier": "Power User",
+          "acquisition_src": "Partner",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 365.84,
+          "total_net_revenue_usd": 38.47,
+          "revenue_rank": 11
+        },
+        {
+          "customer_id": 109330,
+          "region": "APAC",
+          "device_type": "Mobile App",
+          "customer_tier": "Power User",
+          "acquisition_src": "Email",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 494.94,
+          "total_net_revenue_usd": 38.44,
+          "revenue_rank": 12
+        },
+        {
+          "customer_id": 127718,
+          "region": "North America",
+          "device_type": "Desktop",
+          "customer_tier": "New",
+          "acquisition_src": "Email",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 333.32,
+          "total_net_revenue_usd": 38.42,
+          "revenue_rank": 13
+        },
+        {
+          "customer_id": 138037,
+          "region": "North America",
+          "device_type": "Mobile App",
+          "customer_tier": "Power User",
+          "acquisition_src": "Organic",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 373.24,
+          "total_net_revenue_usd": 38.2,
+          "revenue_rank": 14
+        },
+        {
+          "customer_id": 125597,
+          "region": "Europe",
+          "device_type": "Mobile App",
+          "customer_tier": "Power User",
+          "acquisition_src": "Social",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 330.23,
+          "total_net_revenue_usd": 37.99,
+          "revenue_rank": 15
+        },
+        {
+          "customer_id": 110683,
+          "region": "North America",
+          "device_type": "Mobile App",
+          "customer_tier": "Occasional",
+          "acquisition_src": "Paid Search",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 337.39,
+          "total_net_revenue_usd": 37.58,
+          "revenue_rank": 16
+        },
+        {
+          "customer_id": 119956,
+          "region": "Europe",
+          "device_type": "Desktop",
+          "customer_tier": "Power User",
+          "acquisition_src": "Paid Search",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 371.75,
+          "total_net_revenue_usd": 37.43,
+          "revenue_rank": 17
+        },
+        {
+          "customer_id": 124148,
+          "region": "North America",
+          "device_type": "Mobile App",
+          "customer_tier": "Power User",
+          "acquisition_src": "Partner",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 353.17,
+          "total_net_revenue_usd": 37.14,
+          "revenue_rank": 18
+        },
+        {
+          "customer_id": 123285,
+          "region": "North America",
+          "device_type": "Desktop",
+          "customer_tier": "Occasional",
+          "acquisition_src": "Organic",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 339.63,
+          "total_net_revenue_usd": 37.1,
+          "revenue_rank": 19
+        },
+        {
+          "customer_id": 113090,
+          "region": "North America",
+          "device_type": "Mobile Web",
+          "customer_tier": "Occasional",
+          "acquisition_src": "Social",
+          "campaigns_touched": 3,
+          "completed_orders": 3,
+          "total_gmv_usd": 215.98,
+          "total_net_revenue_usd": 36.91,
+          "revenue_rank": 20
+        },
+        {
+          "customer_id": 132717,
+          "region": "North America",
+          "device_type": "Mobile App",
+          "customer_tier": "Power User",
+          "acquisition_src": "Paid Search",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 340.13,
+          "total_net_revenue_usd": 36.59,
+          "revenue_rank": 21
+        },
+        {
+          "customer_id": 131896,
+          "region": "APAC",
+          "device_type": "Mobile App",
+          "customer_tier": "Power User",
+          "acquisition_src": "Organic",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 369.04,
+          "total_net_revenue_usd": 36.35,
+          "revenue_rank": 22
+        },
+        {
+          "customer_id": 116944,
+          "region": "APAC",
+          "device_type": "Mobile App",
+          "customer_tier": "Occasional",
+          "acquisition_src": "Social",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 371.58,
+          "total_net_revenue_usd": 36.22,
+          "revenue_rank": 23
+        },
+        {
+          "customer_id": 102499,
+          "region": "Europe",
+          "device_type": "Mobile App",
+          "customer_tier": "Occasional",
+          "acquisition_src": "Partner",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 302.43,
+          "total_net_revenue_usd": 36.21,
+          "revenue_rank": 24
+        },
+        {
+          "customer_id": 115725,
+          "region": "North America",
+          "device_type": "Mobile App",
+          "customer_tier": "Occasional",
+          "acquisition_src": "Organic",
+          "campaigns_touched": 2,
+          "completed_orders": 2,
+          "total_gmv_usd": 323.87,
+          "total_net_revenue_usd": 35.96,
+          "revenue_rank": 25
+        }
+      ]
+    },
+    "device_failure_matrix": {
+      "title": "Device x Method Failure Matrix",
+      "filename": "sql/16_device_failure_matrix.sql",
+      "sql": "-- Device \u00d7 Payment Method Failure Rate Matrix\n-- Identifies checkout friction hotspots across Mobile App, Mobile Web, and Desktop.\n\nSELECT\n    cu.device_type,\n    pt.payment_method,\n    COUNT(*) AS total_attempts,\n    SUM(CASE WHEN pt.transaction_status = 'succeeded' THEN 1 ELSE 0 END) AS succeeded_txns,\n    SUM(CASE WHEN pt.transaction_status IN ('failed', 'declined') THEN 1 ELSE 0 END) AS failed_txns,\n    ROUND(100.0 * SUM(CASE WHEN pt.transaction_status IN ('failed', 'declined') THEN 1 ELSE 0 END) / COUNT(*), 2) AS failure_rate_pct,\n    ROUND(AVG(CASE WHEN pt.transaction_status = 'succeeded' THEN pt.amount_usd END), 2) AS avg_ticket_usd\nFROM payment_transactions pt\nJOIN customers cu ON cu.customer_id = pt.customer_id\nGROUP BY cu.device_type, pt.payment_method\nORDER BY failure_rate_pct DESC;",
+      "columns": [
+        "device_type",
+        "payment_method",
+        "total_attempts",
+        "succeeded_txns",
+        "failed_txns",
+        "failure_rate_pct",
+        "avg_ticket_usd"
+      ],
+      "rows": [
+        {
+          "device_type": "Mobile Web",
+          "payment_method": "Bank Transfer",
+          "total_attempts": 314,
+          "succeeded_txns": 160,
+          "failed_txns": 151,
+          "failure_rate_pct": 48.09,
+          "avg_ticket_usd": 89.29
+        },
+        {
+          "device_type": "Mobile Web",
+          "payment_method": "Card",
+          "total_attempts": 688,
+          "succeeded_txns": 367,
+          "failed_txns": 314,
+          "failure_rate_pct": 45.64,
+          "avg_ticket_usd": 89.04
+        },
+        {
+          "device_type": "Mobile App",
+          "payment_method": "Bank Transfer",
+          "total_attempts": 800,
+          "succeeded_txns": 425,
+          "failed_txns": 364,
+          "failure_rate_pct": 45.5,
+          "avg_ticket_usd": 88.28
+        },
+        {
+          "device_type": "Desktop",
+          "payment_method": "PayPal Wallet",
+          "total_attempts": 1395,
+          "succeeded_txns": 736,
+          "failed_txns": 634,
+          "failure_rate_pct": 45.45,
+          "avg_ticket_usd": 88.17
+        },
+        {
+          "device_type": "Desktop",
+          "payment_method": "Card",
+          "total_attempts": 1044,
+          "succeeded_txns": 552,
+          "failed_txns": 474,
+          "failure_rate_pct": 45.4,
+          "avg_ticket_usd": 88.18
+        },
+        {
+          "device_type": "Mobile Web",
+          "payment_method": "PayPal Wallet",
+          "total_attempts": 993,
+          "succeeded_txns": 530,
+          "failed_txns": 446,
+          "failure_rate_pct": 44.91,
+          "avg_ticket_usd": 94.54
+        },
+        {
+          "device_type": "Desktop",
+          "payment_method": "Pay Later",
+          "total_attempts": 662,
+          "succeeded_txns": 357,
+          "failed_txns": 297,
+          "failure_rate_pct": 44.86,
+          "avg_ticket_usd": 98.92
+        },
+        {
+          "device_type": "Desktop",
+          "payment_method": "Bank Transfer",
+          "total_attempts": 473,
+          "succeeded_txns": 263,
+          "failed_txns": 205,
+          "failure_rate_pct": 43.34,
+          "avg_ticket_usd": 86.71
+        },
+        {
+          "device_type": "Mobile App",
+          "payment_method": "Card",
+          "total_attempts": 1819,
+          "succeeded_txns": 987,
+          "failed_txns": 786,
+          "failure_rate_pct": 43.21,
+          "avg_ticket_usd": 93.12
+        },
+        {
+          "device_type": "Mobile App",
+          "payment_method": "Pay Later",
+          "total_attempts": 1030,
+          "succeeded_txns": 571,
+          "failed_txns": 445,
+          "failure_rate_pct": 43.2,
+          "avg_ticket_usd": 96.78
+        },
+        {
+          "device_type": "Mobile App",
+          "payment_method": "PayPal Wallet",
+          "total_attempts": 2421,
+          "succeeded_txns": 1345,
+          "failed_txns": 1021,
+          "failure_rate_pct": 42.17,
+          "avg_ticket_usd": 90.48
+        },
+        {
+          "device_type": "Mobile Web",
+          "payment_method": "Pay Later",
+          "total_attempts": 370,
+          "succeeded_txns": 210,
+          "failed_txns": 154,
+          "failure_rate_pct": 41.62,
+          "avg_ticket_usd": 104.77
+        }
+      ]
+    },
+    "region_payment_preferences": {
+      "title": "Regional Payment Preferences",
+      "filename": "sql/17_region_payment_preferences.sql",
+      "sql": "-- Regional Payment Method Preferences & Average Ticket Size\n\nWITH reg_method AS (\n    SELECT\n        cu.region,\n        pt.payment_method,\n        COUNT(*) AS txns,\n        SUM(pt.amount_usd) AS gmv_usd\n    FROM payment_transactions pt\n    JOIN customers cu ON cu.customer_id = pt.customer_id\n    WHERE pt.transaction_status = 'succeeded'\n    GROUP BY cu.region, pt.payment_method\n)\nSELECT\n    region,\n    payment_method,\n    txns,\n    ROUND(100.0 * txns / SUM(txns) OVER (PARTITION BY region), 2) AS region_share_pct,\n    ROUND(gmv_usd, 2) AS gmv_usd,\n    ROUND(gmv_usd / NULLIF(txns, 0), 2) AS avg_ticket_usd\nFROM reg_method\nORDER BY region, region_share_pct DESC;",
+      "columns": [
+        "region",
+        "payment_method",
+        "txns",
+        "region_share_pct",
+        "gmv_usd",
+        "avg_ticket_usd"
+      ],
+      "rows": [
+        {
+          "region": "APAC",
+          "payment_method": "PayPal Wallet",
+          "txns": 472,
+          "region_share_pct": 41.66,
+          "gmv_usd": 43308.43,
+          "avg_ticket_usd": 91.76
+        },
+        {
+          "region": "APAC",
+          "payment_method": "Card",
+          "txns": 324,
+          "region_share_pct": 28.6,
+          "gmv_usd": 29316.3,
+          "avg_ticket_usd": 90.48
+        },
+        {
+          "region": "APAC",
+          "payment_method": "Pay Later",
+          "txns": 194,
+          "region_share_pct": 17.12,
+          "gmv_usd": 21932.97,
+          "avg_ticket_usd": 113.06
+        },
+        {
+          "region": "APAC",
+          "payment_method": "Bank Transfer",
+          "txns": 143,
+          "region_share_pct": 12.62,
+          "gmv_usd": 13350.68,
+          "avg_ticket_usd": 93.36
+        },
+        {
+          "region": "Europe",
+          "payment_method": "PayPal Wallet",
+          "txns": 723,
+          "region_share_pct": 40.08,
+          "gmv_usd": 65161.49,
+          "avg_ticket_usd": 90.13
+        },
+        {
+          "region": "Europe",
+          "payment_method": "Card",
+          "txns": 562,
+          "region_share_pct": 31.15,
+          "gmv_usd": 50805.3,
+          "avg_ticket_usd": 90.4
+        },
+        {
+          "region": "Europe",
+          "payment_method": "Pay Later",
+          "txns": 314,
+          "region_share_pct": 17.41,
+          "gmv_usd": 29415.49,
+          "avg_ticket_usd": 93.68
+        },
+        {
+          "region": "Europe",
+          "payment_method": "Bank Transfer",
+          "txns": 205,
+          "region_share_pct": 11.36,
+          "gmv_usd": 17862.59,
+          "avg_ticket_usd": 87.13
+        },
+        {
+          "region": "LATAM",
+          "payment_method": "PayPal Wallet",
+          "txns": 251,
+          "region_share_pct": 39.16,
+          "gmv_usd": 22891.18,
+          "avg_ticket_usd": 91.2
+        },
+        {
+          "region": "LATAM",
+          "payment_method": "Card",
+          "txns": 181,
+          "region_share_pct": 28.24,
+          "gmv_usd": 15979.53,
+          "avg_ticket_usd": 88.28
+        },
+        {
+          "region": "LATAM",
+          "payment_method": "Pay Later",
+          "txns": 120,
+          "region_share_pct": 18.72,
+          "gmv_usd": 11629.79,
+          "avg_ticket_usd": 96.91
+        },
+        {
+          "region": "LATAM",
+          "payment_method": "Bank Transfer",
+          "txns": 89,
+          "region_share_pct": 13.88,
+          "gmv_usd": 8025.33,
+          "avg_ticket_usd": 90.17
+        },
+        {
+          "region": "North America",
+          "payment_method": "PayPal Wallet",
+          "txns": 1165,
+          "region_share_pct": 39.83,
+          "gmv_usd": 105332.5,
+          "avg_ticket_usd": 90.41
+        },
+        {
+          "region": "North America",
+          "payment_method": "Card",
+          "txns": 839,
+          "region_share_pct": 28.68,
+          "gmv_usd": 77163.32,
+          "avg_ticket_usd": 91.97
+        },
+        {
+          "region": "North America",
+          "payment_method": "Pay Later",
+          "txns": 510,
+          "region_share_pct": 17.44,
+          "gmv_usd": 49600.19,
+          "avg_ticket_usd": 97.26
+        },
+        {
+          "region": "North America",
+          "payment_method": "Bank Transfer",
+          "txns": 411,
+          "region_share_pct": 14.05,
+          "gmv_usd": 35370.4,
+          "avg_ticket_usd": 86.06
+        }
+      ]
+    },
+    "acquisition_src_ltv": {
+      "title": "Acquisition Source LTV & ARPU",
+      "filename": "sql/18_acquisition_src_ltv.sql",
+      "sql": "-- Acquisition Source Quality: Conversion, Retention & ARPU\n\nSELECT\n    cu.acquisition_src,\n    COUNT(DISTINCT ea.customer_id) AS exposed_customers,\n    SUM(ce.converted) AS conversions,\n    ROUND(100.0 * SUM(ce.converted) / NULLIF(COUNT(ea.assignment_id), 0), 2) AS cvr_pct,\n    ROUND(100.0 * SUM(ce.retained_30d) / NULLIF(SUM(ce.converted), 0), 2) AS retention_30d_pct,\n    ROUND(SUM(ce.order_value_usd), 2) AS total_gmv_usd,\n    ROUND(SUM(ce.net_revenue_usd), 2) AS total_net_rev_usd,\n    ROUND(SUM(ce.net_revenue_usd) / NULLIF(COUNT(ea.assignment_id), 0), 2) AS net_arpu_usd\nFROM experiment_assignments ea\nJOIN customers cu ON cu.customer_id = ea.customer_id\nJOIN conversion_events ce ON ce.assignment_id = ea.assignment_id\nWHERE ea.exposed = 1\nGROUP BY cu.acquisition_src\nORDER BY total_net_rev_usd DESC;",
+      "columns": [
+        "acquisition_src",
+        "exposed_customers",
+        "conversions",
+        "cvr_pct",
+        "retention_30d_pct",
+        "total_gmv_usd",
+        "total_net_rev_usd",
+        "net_arpu_usd"
+      ],
+      "rows": [
+        {
+          "acquisition_src": "Organic",
+          "exposed_customers": 11913,
+          "conversions": 2085,
+          "cvr_pct": 8.67,
+          "retention_30d_pct": 52.18,
+          "total_gmv_usd": 188005.45,
+          "total_net_rev_usd": 28109.44,
+          "net_arpu_usd": 1.17
+        },
+        {
+          "acquisition_src": "Paid Search",
+          "exposed_customers": 10022,
+          "conversions": 1726,
+          "cvr_pct": 8.48,
+          "retention_30d_pct": 50.7,
+          "total_gmv_usd": 160273.51,
+          "total_net_rev_usd": 23207.54,
+          "net_arpu_usd": 1.14
+        },
+        {
+          "acquisition_src": "Email",
+          "exposed_customers": 6077,
+          "conversions": 1061,
+          "cvr_pct": 8.58,
+          "retention_30d_pct": 54.95,
+          "total_gmv_usd": 101977.84,
+          "total_net_rev_usd": 14730.47,
+          "net_arpu_usd": 1.19
+        },
+        {
+          "acquisition_src": "Social",
+          "exposed_customers": 5731,
+          "conversions": 1036,
+          "cvr_pct": 8.9,
+          "retention_30d_pct": 49.81,
+          "total_gmv_usd": 95066.98,
+          "total_net_rev_usd": 13911.82,
+          "net_arpu_usd": 1.2
+        },
+        {
+          "acquisition_src": "Partner",
+          "exposed_customers": 4608,
+          "conversions": 810,
+          "cvr_pct": 8.67,
+          "retention_30d_pct": 51.11,
+          "total_gmv_usd": 71616.39,
+          "total_net_rev_usd": 10832.69,
+          "net_arpu_usd": 1.16
+        }
+      ]
+    },
+    "weekly_pacing_tracker": {
+      "title": "Weekly Campaign Pacing",
+      "filename": "sql/19_weekly_pacing_tracker.sql",
+      "sql": "-- Weekly Campaign Pacing & Revenue Velocity (Weeks 1-4 of Feb 2026)\n-- ANSI-portable date bucketing via SUBSTR() (no dialect-specific date funcs).\n\nWITH bucketed AS (\n    SELECT\n        ce.campaign_id,\n        CASE\n            WHEN SUBSTR(ce.event_date, 9, 2) <= '07' THEN 'Week 1 (Feb 01-07)'\n            WHEN SUBSTR(ce.event_date, 9, 2) <= '14' THEN 'Week 2 (Feb 08-14)'\n            WHEN SUBSTR(ce.event_date, 9, 2) <= '21' THEN 'Week 3 (Feb 15-21)'\n            ELSE 'Week 4 (Feb 22-28)'\n        END AS campaign_week,\n        ea.exposed,\n        ce.converted,\n        ce.order_value_usd,\n        ce.net_revenue_usd\n    FROM conversion_events ce\n    JOIN experiment_assignments ea ON ea.assignment_id = ce.assignment_id\n)\nSELECT\n    campaign_id,\n    campaign_week,\n    SUM(exposed) AS exposed_users,\n    SUM(converted) AS conversions,\n    ROUND(100.0 * SUM(converted) / NULLIF(SUM(exposed), 0), 2) AS cvr_pct,\n    ROUND(SUM(order_value_usd), 2) AS gmv_usd,\n    ROUND(SUM(net_revenue_usd), 2) AS net_rev_usd\nFROM bucketed\nGROUP BY campaign_id, campaign_week\nORDER BY campaign_id, campaign_week;",
+      "columns": [
+        "campaign_id",
+        "campaign_week",
+        "exposed_users",
+        "conversions",
+        "cvr_pct",
+        "gmv_usd",
+        "net_rev_usd"
+      ],
+      "rows": [
+        {
+          "campaign_id": "CMP-01",
+          "campaign_week": "Week 1 (Feb 01-07)",
+          "exposed_users": 5675,
+          "conversions": 613,
+          "cvr_pct": 10.8,
+          "gmv_usd": 54582.32,
+          "net_rev_usd": 8141.01
+        },
+        {
+          "campaign_id": "CMP-01",
+          "campaign_week": "Week 2 (Feb 08-14)",
+          "exposed_users": 5834,
+          "conversions": 676,
+          "cvr_pct": 11.59,
+          "gmv_usd": 61245.34,
+          "net_rev_usd": 9014.13
+        },
+        {
+          "campaign_id": "CMP-01",
+          "campaign_week": "Week 3 (Feb 15-21)",
+          "exposed_users": 5762,
+          "conversions": 598,
+          "cvr_pct": 10.38,
+          "gmv_usd": 53625.97,
+          "net_rev_usd": 7939.16
+        },
+        {
+          "campaign_id": "CMP-01",
+          "campaign_week": "Week 4 (Feb 22-28)",
+          "exposed_users": 5776,
+          "conversions": 639,
+          "cvr_pct": 11.06,
+          "gmv_usd": 57710.05,
+          "net_rev_usd": 8458.02
+        },
+        {
+          "campaign_id": "CMP-02",
+          "campaign_week": "Week 1 (Feb 01-07)",
+          "exposed_users": 4651,
+          "conversions": 310,
+          "cvr_pct": 6.67,
+          "gmv_usd": 38826.26,
+          "net_rev_usd": 5689.29
+        },
+        {
+          "campaign_id": "CMP-02",
+          "campaign_week": "Week 2 (Feb 08-14)",
+          "exposed_users": 4653,
+          "conversions": 280,
+          "cvr_pct": 6.02,
+          "gmv_usd": 36629.32,
+          "net_rev_usd": 5180.06
+        },
+        {
+          "campaign_id": "CMP-02",
+          "campaign_week": "Week 3 (Feb 15-21)",
+          "exposed_users": 4731,
+          "conversions": 311,
+          "cvr_pct": 6.57,
+          "gmv_usd": 40546.57,
+          "net_rev_usd": 5765.5
+        },
+        {
+          "campaign_id": "CMP-02",
+          "campaign_week": "Week 4 (Feb 22-28)",
+          "exposed_users": 4568,
+          "conversions": 314,
+          "cvr_pct": 6.87,
+          "gmv_usd": 40209.47,
+          "net_rev_usd": 5797.36
+        },
+        {
+          "campaign_id": "CMP-03",
+          "campaign_week": "Week 1 (Feb 01-07)",
+          "exposed_users": 4122,
+          "conversions": 233,
+          "cvr_pct": 5.65,
+          "gmv_usd": 15708.4,
+          "net_rev_usd": 2208.15
+        },
+        {
+          "campaign_id": "CMP-03",
+          "campaign_week": "Week 2 (Feb 08-14)",
+          "exposed_users": 4173,
+          "conversions": 244,
+          "cvr_pct": 5.85,
+          "gmv_usd": 16388.75,
+          "net_rev_usd": 2264.81
+        },
+        {
+          "campaign_id": "CMP-03",
+          "campaign_week": "Week 3 (Feb 15-21)",
+          "exposed_users": 4056,
+          "conversions": 239,
+          "cvr_pct": 5.89,
+          "gmv_usd": 15910.17,
+          "net_rev_usd": 2214.01
+        },
+        {
+          "campaign_id": "CMP-03",
+          "campaign_week": "Week 4 (Feb 22-28)",
+          "exposed_users": 4021,
+          "conversions": 207,
+          "cvr_pct": 5.15,
+          "gmv_usd": 13490.64,
+          "net_rev_usd": 1955.81
+        },
+        {
+          "campaign_id": "CMP-04",
+          "campaign_week": "Week 1 (Feb 01-07)",
+          "exposed_users": 1284,
+          "conversions": 86,
+          "cvr_pct": 6.7,
+          "gmv_usd": 12413.66,
+          "net_rev_usd": 1113.19
+        },
+        {
+          "campaign_id": "CMP-04",
+          "campaign_week": "Week 2 (Feb 08-14)",
+          "exposed_users": 1316,
+          "conversions": 75,
+          "cvr_pct": 5.7,
+          "gmv_usd": 11739.3,
+          "net_rev_usd": 1009.04
+        },
+        {
+          "campaign_id": "CMP-04",
+          "campaign_week": "Week 3 (Feb 15-21)",
+          "exposed_users": 1259,
+          "conversions": 58,
+          "cvr_pct": 4.61,
+          "gmv_usd": 8470.66,
+          "net_rev_usd": 788.69
+        },
+        {
+          "campaign_id": "CMP-04",
+          "campaign_week": "Week 4 (Feb 22-28)",
+          "exposed_users": 1302,
+          "conversions": 67,
+          "cvr_pct": 5.15,
+          "gmv_usd": 9478.63,
+          "net_rev_usd": 888.6
+        },
+        {
+          "campaign_id": "CMP-05",
+          "campaign_week": "Week 1 (Feb 01-07)",
+          "exposed_users": 3655,
+          "conversions": 441,
+          "cvr_pct": 12.07,
+          "gmv_usd": 32078.15,
+          "net_rev_usd": 5569.72
+        },
+        {
+          "campaign_id": "CMP-05",
+          "campaign_week": "Week 2 (Feb 08-14)",
+          "exposed_users": 3627,
+          "conversions": 433,
+          "cvr_pct": 11.94,
+          "gmv_usd": 31197.69,
+          "net_rev_usd": 5446.36
+        },
+        {
+          "campaign_id": "CMP-05",
+          "campaign_week": "Week 3 (Feb 15-21)",
+          "exposed_users": 3675,
+          "conversions": 439,
+          "cvr_pct": 11.95,
+          "gmv_usd": 32852.67,
+          "net_rev_usd": 5578.82
+        },
+        {
+          "campaign_id": "CMP-05",
+          "campaign_week": "Week 4 (Feb 22-28)",
+          "exposed_users": 3626,
+          "conversions": 455,
+          "cvr_pct": 12.55,
+          "gmv_usd": 33836.15,
+          "net_rev_usd": 5770.23
+        }
+      ]
+    },
+    "srm_daily_balance": {
+      "title": "Daily SRM Balance Audit",
+      "filename": "sql/20_srm_daily_balance.sql",
+      "sql": "-- Sample Ratio Mismatch (SRM) Daily Balance Audit\n-- Pinpoints whether traffic imbalance is persistent across the full test window.\n\nSELECT\n    campaign_id,\n    assigned_date,\n    COUNT(*) AS total_assigned,\n    SUM(CASE WHEN variant = 'control' THEN 1 ELSE 0 END) AS ctrl_assigned,\n    SUM(CASE WHEN variant = 'treatment' THEN 1 ELSE 0 END) AS treat_assigned,\n    ROUND(100.0 * SUM(CASE WHEN variant = 'treatment' THEN 1 ELSE 0 END) / COUNT(*), 2) AS treat_share_pct,\n    ROUND(100.0 * SUM(CASE WHEN variant = 'treatment' THEN 1 ELSE 0 END) / COUNT(*) - 50.0, 2) AS drift_from_50_pp\nFROM experiment_assignments\nGROUP BY campaign_id, assigned_date\nORDER BY campaign_id, assigned_date;",
+      "columns": [
+        "campaign_id",
+        "assigned_date",
+        "total_assigned",
+        "ctrl_assigned",
+        "treat_assigned",
+        "treat_share_pct",
+        "drift_from_50_pp"
+      ],
+      "rows": [
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-01",
+          "total_assigned": 808,
+          "ctrl_assigned": 368,
+          "treat_assigned": 440,
+          "treat_share_pct": 54.46,
+          "drift_from_50_pp": 4.46
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-02",
+          "total_assigned": 876,
+          "ctrl_assigned": 424,
+          "treat_assigned": 452,
+          "treat_share_pct": 51.6,
+          "drift_from_50_pp": 1.6
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-03",
+          "total_assigned": 820,
+          "ctrl_assigned": 409,
+          "treat_assigned": 411,
+          "treat_share_pct": 50.12,
+          "drift_from_50_pp": 0.12
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-04",
+          "total_assigned": 842,
+          "ctrl_assigned": 434,
+          "treat_assigned": 408,
+          "treat_share_pct": 48.46,
+          "drift_from_50_pp": -1.54
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-05",
+          "total_assigned": 809,
+          "ctrl_assigned": 424,
+          "treat_assigned": 385,
+          "treat_share_pct": 47.59,
+          "drift_from_50_pp": -2.41
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-06",
+          "total_assigned": 889,
+          "ctrl_assigned": 471,
+          "treat_assigned": 418,
+          "treat_share_pct": 47.02,
+          "drift_from_50_pp": -2.98
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-07",
+          "total_assigned": 863,
+          "ctrl_assigned": 436,
+          "treat_assigned": 427,
+          "treat_share_pct": 49.48,
+          "drift_from_50_pp": -0.52
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-08",
+          "total_assigned": 894,
+          "ctrl_assigned": 451,
+          "treat_assigned": 443,
+          "treat_share_pct": 49.55,
+          "drift_from_50_pp": -0.45
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-09",
+          "total_assigned": 863,
+          "ctrl_assigned": 462,
+          "treat_assigned": 401,
+          "treat_share_pct": 46.47,
+          "drift_from_50_pp": -3.53
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-10",
+          "total_assigned": 892,
+          "ctrl_assigned": 442,
+          "treat_assigned": 450,
+          "treat_share_pct": 50.45,
+          "drift_from_50_pp": 0.45
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-11",
+          "total_assigned": 881,
+          "ctrl_assigned": 441,
+          "treat_assigned": 440,
+          "treat_share_pct": 49.94,
+          "drift_from_50_pp": -0.06
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-12",
+          "total_assigned": 849,
+          "ctrl_assigned": 430,
+          "treat_assigned": 419,
+          "treat_share_pct": 49.35,
+          "drift_from_50_pp": -0.65
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-13",
+          "total_assigned": 834,
+          "ctrl_assigned": 386,
+          "treat_assigned": 448,
+          "treat_share_pct": 53.72,
+          "drift_from_50_pp": 3.72
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-14",
+          "total_assigned": 860,
+          "ctrl_assigned": 452,
+          "treat_assigned": 408,
+          "treat_share_pct": 47.44,
+          "drift_from_50_pp": -2.56
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-15",
+          "total_assigned": 883,
+          "ctrl_assigned": 429,
+          "treat_assigned": 454,
+          "treat_share_pct": 51.42,
+          "drift_from_50_pp": 1.42
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-16",
+          "total_assigned": 827,
+          "ctrl_assigned": 424,
+          "treat_assigned": 403,
+          "treat_share_pct": 48.73,
+          "drift_from_50_pp": -1.27
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-17",
+          "total_assigned": 853,
+          "ctrl_assigned": 426,
+          "treat_assigned": 427,
+          "treat_share_pct": 50.06,
+          "drift_from_50_pp": 0.06
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-18",
+          "total_assigned": 869,
+          "ctrl_assigned": 423,
+          "treat_assigned": 446,
+          "treat_share_pct": 51.32,
+          "drift_from_50_pp": 1.32
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-19",
+          "total_assigned": 859,
+          "ctrl_assigned": 428,
+          "treat_assigned": 431,
+          "treat_share_pct": 50.17,
+          "drift_from_50_pp": 0.17
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-20",
+          "total_assigned": 845,
+          "ctrl_assigned": 432,
+          "treat_assigned": 413,
+          "treat_share_pct": 48.88,
+          "drift_from_50_pp": -1.12
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-21",
+          "total_assigned": 869,
+          "ctrl_assigned": 461,
+          "treat_assigned": 408,
+          "treat_share_pct": 46.95,
+          "drift_from_50_pp": -3.05
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-22",
+          "total_assigned": 859,
+          "ctrl_assigned": 413,
+          "treat_assigned": 446,
+          "treat_share_pct": 51.92,
+          "drift_from_50_pp": 1.92
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-23",
+          "total_assigned": 864,
+          "ctrl_assigned": 408,
+          "treat_assigned": 456,
+          "treat_share_pct": 52.78,
+          "drift_from_50_pp": 2.78
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-24",
+          "total_assigned": 861,
+          "ctrl_assigned": 430,
+          "treat_assigned": 431,
+          "treat_share_pct": 50.06,
+          "drift_from_50_pp": 0.06
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-25",
+          "total_assigned": 844,
+          "ctrl_assigned": 418,
+          "treat_assigned": 426,
+          "treat_share_pct": 50.47,
+          "drift_from_50_pp": 0.47
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-26",
+          "total_assigned": 855,
+          "ctrl_assigned": 439,
+          "treat_assigned": 416,
+          "treat_share_pct": 48.65,
+          "drift_from_50_pp": -1.35
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-27",
+          "total_assigned": 842,
+          "ctrl_assigned": 438,
+          "treat_assigned": 404,
+          "treat_share_pct": 47.98,
+          "drift_from_50_pp": -2.02
+        },
+        {
+          "campaign_id": "CMP-01",
+          "assigned_date": "2026-02-28",
+          "total_assigned": 890,
+          "ctrl_assigned": 456,
+          "treat_assigned": 434,
+          "treat_share_pct": 48.76,
+          "drift_from_50_pp": -1.24
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-01",
+          "total_assigned": 720,
+          "ctrl_assigned": 337,
+          "treat_assigned": 383,
+          "treat_share_pct": 53.19,
+          "drift_from_50_pp": 3.19
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-02",
+          "total_assigned": 746,
+          "ctrl_assigned": 354,
+          "treat_assigned": 392,
+          "treat_share_pct": 52.55,
+          "drift_from_50_pp": 2.55
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-03",
+          "total_assigned": 734,
+          "ctrl_assigned": 381,
+          "treat_assigned": 353,
+          "treat_share_pct": 48.09,
+          "drift_from_50_pp": -1.91
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-04",
+          "total_assigned": 664,
+          "ctrl_assigned": 330,
+          "treat_assigned": 334,
+          "treat_share_pct": 50.3,
+          "drift_from_50_pp": 0.3
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-05",
+          "total_assigned": 737,
+          "ctrl_assigned": 380,
+          "treat_assigned": 357,
+          "treat_share_pct": 48.44,
+          "drift_from_50_pp": -1.56
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-06",
+          "total_assigned": 712,
+          "ctrl_assigned": 371,
+          "treat_assigned": 341,
+          "treat_share_pct": 47.89,
+          "drift_from_50_pp": -2.11
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-07",
+          "total_assigned": 700,
+          "ctrl_assigned": 355,
+          "treat_assigned": 345,
+          "treat_share_pct": 49.29,
+          "drift_from_50_pp": -0.71
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-08",
+          "total_assigned": 740,
+          "ctrl_assigned": 353,
+          "treat_assigned": 387,
+          "treat_share_pct": 52.3,
+          "drift_from_50_pp": 2.3
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-09",
+          "total_assigned": 761,
+          "ctrl_assigned": 354,
+          "treat_assigned": 407,
+          "treat_share_pct": 53.48,
+          "drift_from_50_pp": 3.48
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-10",
+          "total_assigned": 698,
+          "ctrl_assigned": 365,
+          "treat_assigned": 333,
+          "treat_share_pct": 47.71,
+          "drift_from_50_pp": -2.29
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-11",
+          "total_assigned": 678,
+          "ctrl_assigned": 329,
+          "treat_assigned": 349,
+          "treat_share_pct": 51.47,
+          "drift_from_50_pp": 1.47
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-12",
+          "total_assigned": 729,
+          "ctrl_assigned": 355,
+          "treat_assigned": 374,
+          "treat_share_pct": 51.3,
+          "drift_from_50_pp": 1.3
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-13",
+          "total_assigned": 687,
+          "ctrl_assigned": 350,
+          "treat_assigned": 337,
+          "treat_share_pct": 49.05,
+          "drift_from_50_pp": -0.95
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-14",
+          "total_assigned": 690,
+          "ctrl_assigned": 337,
+          "treat_assigned": 353,
+          "treat_share_pct": 51.16,
+          "drift_from_50_pp": 1.16
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-15",
+          "total_assigned": 755,
+          "ctrl_assigned": 360,
+          "treat_assigned": 395,
+          "treat_share_pct": 52.32,
+          "drift_from_50_pp": 2.32
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-16",
+          "total_assigned": 714,
+          "ctrl_assigned": 362,
+          "treat_assigned": 352,
+          "treat_share_pct": 49.3,
+          "drift_from_50_pp": -0.7
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-17",
+          "total_assigned": 741,
+          "ctrl_assigned": 370,
+          "treat_assigned": 371,
+          "treat_share_pct": 50.07,
+          "drift_from_50_pp": 0.07
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-18",
+          "total_assigned": 708,
+          "ctrl_assigned": 367,
+          "treat_assigned": 341,
+          "treat_share_pct": 48.16,
+          "drift_from_50_pp": -1.84
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-19",
+          "total_assigned": 714,
+          "ctrl_assigned": 359,
+          "treat_assigned": 355,
+          "treat_share_pct": 49.72,
+          "drift_from_50_pp": -0.28
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-20",
+          "total_assigned": 735,
+          "ctrl_assigned": 363,
+          "treat_assigned": 372,
+          "treat_share_pct": 50.61,
+          "drift_from_50_pp": 0.61
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-21",
+          "total_assigned": 716,
+          "ctrl_assigned": 347,
+          "treat_assigned": 369,
+          "treat_share_pct": 51.54,
+          "drift_from_50_pp": 1.54
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-22",
+          "total_assigned": 715,
+          "ctrl_assigned": 366,
+          "treat_assigned": 349,
+          "treat_share_pct": 48.81,
+          "drift_from_50_pp": -1.19
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-23",
+          "total_assigned": 713,
+          "ctrl_assigned": 352,
+          "treat_assigned": 361,
+          "treat_share_pct": 50.63,
+          "drift_from_50_pp": 0.63
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-24",
+          "total_assigned": 701,
+          "ctrl_assigned": 327,
+          "treat_assigned": 374,
+          "treat_share_pct": 53.35,
+          "drift_from_50_pp": 3.35
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-25",
+          "total_assigned": 681,
+          "ctrl_assigned": 333,
+          "treat_assigned": 348,
+          "treat_share_pct": 51.1,
+          "drift_from_50_pp": 1.1
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-26",
+          "total_assigned": 729,
+          "ctrl_assigned": 384,
+          "treat_assigned": 345,
+          "treat_share_pct": 47.33,
+          "drift_from_50_pp": -2.67
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-27",
+          "total_assigned": 675,
+          "ctrl_assigned": 341,
+          "treat_assigned": 334,
+          "treat_share_pct": 49.48,
+          "drift_from_50_pp": -0.52
+        },
+        {
+          "campaign_id": "CMP-02",
+          "assigned_date": "2026-02-28",
+          "total_assigned": 707,
+          "ctrl_assigned": 355,
+          "treat_assigned": 352,
+          "treat_share_pct": 49.79,
+          "drift_from_50_pp": -0.21
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-01",
+          "total_assigned": 644,
+          "ctrl_assigned": 316,
+          "treat_assigned": 328,
+          "treat_share_pct": 50.93,
+          "drift_from_50_pp": 0.93
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-02",
+          "total_assigned": 614,
+          "ctrl_assigned": 303,
+          "treat_assigned": 311,
+          "treat_share_pct": 50.65,
+          "drift_from_50_pp": 0.65
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-03",
+          "total_assigned": 642,
+          "ctrl_assigned": 306,
+          "treat_assigned": 336,
+          "treat_share_pct": 52.34,
+          "drift_from_50_pp": 2.34
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-04",
+          "total_assigned": 618,
+          "ctrl_assigned": 314,
+          "treat_assigned": 304,
+          "treat_share_pct": 49.19,
+          "drift_from_50_pp": -0.81
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-05",
+          "total_assigned": 717,
+          "ctrl_assigned": 345,
+          "treat_assigned": 372,
+          "treat_share_pct": 51.88,
+          "drift_from_50_pp": 1.88
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-06",
+          "total_assigned": 636,
+          "ctrl_assigned": 306,
+          "treat_assigned": 330,
+          "treat_share_pct": 51.89,
+          "drift_from_50_pp": 1.89
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-07",
+          "total_assigned": 663,
+          "ctrl_assigned": 335,
+          "treat_assigned": 328,
+          "treat_share_pct": 49.47,
+          "drift_from_50_pp": -0.53
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-08",
+          "total_assigned": 646,
+          "ctrl_assigned": 333,
+          "treat_assigned": 313,
+          "treat_share_pct": 48.45,
+          "drift_from_50_pp": -1.55
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-09",
+          "total_assigned": 666,
+          "ctrl_assigned": 317,
+          "treat_assigned": 349,
+          "treat_share_pct": 52.4,
+          "drift_from_50_pp": 2.4
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-10",
+          "total_assigned": 633,
+          "ctrl_assigned": 310,
+          "treat_assigned": 323,
+          "treat_share_pct": 51.03,
+          "drift_from_50_pp": 1.03
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-11",
+          "total_assigned": 681,
+          "ctrl_assigned": 315,
+          "treat_assigned": 366,
+          "treat_share_pct": 53.74,
+          "drift_from_50_pp": 3.74
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-12",
+          "total_assigned": 617,
+          "ctrl_assigned": 291,
+          "treat_assigned": 326,
+          "treat_share_pct": 52.84,
+          "drift_from_50_pp": 2.84
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-13",
+          "total_assigned": 637,
+          "ctrl_assigned": 299,
+          "treat_assigned": 338,
+          "treat_share_pct": 53.06,
+          "drift_from_50_pp": 3.06
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-14",
+          "total_assigned": 669,
+          "ctrl_assigned": 327,
+          "treat_assigned": 342,
+          "treat_share_pct": 51.12,
+          "drift_from_50_pp": 1.12
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-15",
+          "total_assigned": 644,
+          "ctrl_assigned": 318,
+          "treat_assigned": 326,
+          "treat_share_pct": 50.62,
+          "drift_from_50_pp": 0.62
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-16",
+          "total_assigned": 610,
+          "ctrl_assigned": 305,
+          "treat_assigned": 305,
+          "treat_share_pct": 50.0,
+          "drift_from_50_pp": 0.0
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-17",
+          "total_assigned": 630,
+          "ctrl_assigned": 306,
+          "treat_assigned": 324,
+          "treat_share_pct": 51.43,
+          "drift_from_50_pp": 1.43
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-18",
+          "total_assigned": 647,
+          "ctrl_assigned": 312,
+          "treat_assigned": 335,
+          "treat_share_pct": 51.78,
+          "drift_from_50_pp": 1.78
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-19",
+          "total_assigned": 660,
+          "ctrl_assigned": 324,
+          "treat_assigned": 336,
+          "treat_share_pct": 50.91,
+          "drift_from_50_pp": 0.91
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-20",
+          "total_assigned": 642,
+          "ctrl_assigned": 300,
+          "treat_assigned": 342,
+          "treat_share_pct": 53.27,
+          "drift_from_50_pp": 3.27
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-21",
+          "total_assigned": 635,
+          "ctrl_assigned": 320,
+          "treat_assigned": 315,
+          "treat_share_pct": 49.61,
+          "drift_from_50_pp": -0.39
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-22",
+          "total_assigned": 606,
+          "ctrl_assigned": 298,
+          "treat_assigned": 308,
+          "treat_share_pct": 50.83,
+          "drift_from_50_pp": 0.83
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-23",
+          "total_assigned": 632,
+          "ctrl_assigned": 324,
+          "treat_assigned": 308,
+          "treat_share_pct": 48.73,
+          "drift_from_50_pp": -1.27
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-24",
+          "total_assigned": 635,
+          "ctrl_assigned": 315,
+          "treat_assigned": 320,
+          "treat_share_pct": 50.39,
+          "drift_from_50_pp": 0.39
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-25",
+          "total_assigned": 670,
+          "ctrl_assigned": 297,
+          "treat_assigned": 373,
+          "treat_share_pct": 55.67,
+          "drift_from_50_pp": 5.67
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-26",
+          "total_assigned": 641,
+          "ctrl_assigned": 315,
+          "treat_assigned": 326,
+          "treat_share_pct": 50.86,
+          "drift_from_50_pp": 0.86
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-27",
+          "total_assigned": 616,
+          "ctrl_assigned": 296,
+          "treat_assigned": 320,
+          "treat_share_pct": 51.95,
+          "drift_from_50_pp": 1.95
+        },
+        {
+          "campaign_id": "CMP-03",
+          "assigned_date": "2026-02-28",
+          "total_assigned": 649,
+          "ctrl_assigned": 309,
+          "treat_assigned": 340,
+          "treat_share_pct": 52.39,
+          "drift_from_50_pp": 2.39
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-01",
+          "total_assigned": 195,
+          "ctrl_assigned": 97,
+          "treat_assigned": 98,
+          "treat_share_pct": 50.26,
+          "drift_from_50_pp": 0.26
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-02",
+          "total_assigned": 189,
+          "ctrl_assigned": 95,
+          "treat_assigned": 94,
+          "treat_share_pct": 49.74,
+          "drift_from_50_pp": -0.26
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-03",
+          "total_assigned": 192,
+          "ctrl_assigned": 102,
+          "treat_assigned": 90,
+          "treat_share_pct": 46.88,
+          "drift_from_50_pp": -3.13
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-04",
+          "total_assigned": 180,
+          "ctrl_assigned": 74,
+          "treat_assigned": 106,
+          "treat_share_pct": 58.89,
+          "drift_from_50_pp": 8.89
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-05",
+          "total_assigned": 209,
+          "ctrl_assigned": 106,
+          "treat_assigned": 103,
+          "treat_share_pct": 49.28,
+          "drift_from_50_pp": -0.72
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-06",
+          "total_assigned": 219,
+          "ctrl_assigned": 101,
+          "treat_assigned": 118,
+          "treat_share_pct": 53.88,
+          "drift_from_50_pp": 3.88
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-07",
+          "total_assigned": 208,
+          "ctrl_assigned": 90,
+          "treat_assigned": 118,
+          "treat_share_pct": 56.73,
+          "drift_from_50_pp": 6.73
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-08",
+          "total_assigned": 198,
+          "ctrl_assigned": 94,
+          "treat_assigned": 104,
+          "treat_share_pct": 52.53,
+          "drift_from_50_pp": 2.53
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-09",
+          "total_assigned": 209,
+          "ctrl_assigned": 102,
+          "treat_assigned": 107,
+          "treat_share_pct": 51.2,
+          "drift_from_50_pp": 1.2
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-10",
+          "total_assigned": 199,
+          "ctrl_assigned": 90,
+          "treat_assigned": 109,
+          "treat_share_pct": 54.77,
+          "drift_from_50_pp": 4.77
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-11",
+          "total_assigned": 215,
+          "ctrl_assigned": 107,
+          "treat_assigned": 108,
+          "treat_share_pct": 50.23,
+          "drift_from_50_pp": 0.23
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-12",
+          "total_assigned": 212,
+          "ctrl_assigned": 104,
+          "treat_assigned": 108,
+          "treat_share_pct": 50.94,
+          "drift_from_50_pp": 0.94
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-13",
+          "total_assigned": 204,
+          "ctrl_assigned": 85,
+          "treat_assigned": 119,
+          "treat_share_pct": 58.33,
+          "drift_from_50_pp": 8.33
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-14",
+          "total_assigned": 197,
+          "ctrl_assigned": 81,
+          "treat_assigned": 116,
+          "treat_share_pct": 58.88,
+          "drift_from_50_pp": 8.88
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-15",
+          "total_assigned": 203,
+          "ctrl_assigned": 109,
+          "treat_assigned": 94,
+          "treat_share_pct": 46.31,
+          "drift_from_50_pp": -3.69
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-16",
+          "total_assigned": 197,
+          "ctrl_assigned": 105,
+          "treat_assigned": 92,
+          "treat_share_pct": 46.7,
+          "drift_from_50_pp": -3.3
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-17",
+          "total_assigned": 199,
+          "ctrl_assigned": 105,
+          "treat_assigned": 94,
+          "treat_share_pct": 47.24,
+          "drift_from_50_pp": -2.76
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-18",
+          "total_assigned": 206,
+          "ctrl_assigned": 103,
+          "treat_assigned": 103,
+          "treat_share_pct": 50.0,
+          "drift_from_50_pp": 0.0
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-19",
+          "total_assigned": 193,
+          "ctrl_assigned": 87,
+          "treat_assigned": 106,
+          "treat_share_pct": 54.92,
+          "drift_from_50_pp": 4.92
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-20",
+          "total_assigned": 193,
+          "ctrl_assigned": 110,
+          "treat_assigned": 83,
+          "treat_share_pct": 43.01,
+          "drift_from_50_pp": -6.99
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-21",
+          "total_assigned": 188,
+          "ctrl_assigned": 103,
+          "treat_assigned": 85,
+          "treat_share_pct": 45.21,
+          "drift_from_50_pp": -4.79
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-22",
+          "total_assigned": 200,
+          "ctrl_assigned": 104,
+          "treat_assigned": 96,
+          "treat_share_pct": 48.0,
+          "drift_from_50_pp": -2.0
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-23",
+          "total_assigned": 192,
+          "ctrl_assigned": 105,
+          "treat_assigned": 87,
+          "treat_share_pct": 45.31,
+          "drift_from_50_pp": -4.69
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-24",
+          "total_assigned": 203,
+          "ctrl_assigned": 105,
+          "treat_assigned": 98,
+          "treat_share_pct": 48.28,
+          "drift_from_50_pp": -1.72
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-25",
+          "total_assigned": 201,
+          "ctrl_assigned": 99,
+          "treat_assigned": 102,
+          "treat_share_pct": 50.75,
+          "drift_from_50_pp": 0.75
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-26",
+          "total_assigned": 198,
+          "ctrl_assigned": 107,
+          "treat_assigned": 91,
+          "treat_share_pct": 45.96,
+          "drift_from_50_pp": -4.04
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-27",
+          "total_assigned": 193,
+          "ctrl_assigned": 91,
+          "treat_assigned": 102,
+          "treat_share_pct": 52.85,
+          "drift_from_50_pp": 2.85
+        },
+        {
+          "campaign_id": "CMP-04",
+          "assigned_date": "2026-02-28",
+          "total_assigned": 208,
+          "ctrl_assigned": 117,
+          "treat_assigned": 91,
+          "treat_share_pct": 43.75,
+          "drift_from_50_pp": -6.25
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-01",
+          "total_assigned": 557,
+          "ctrl_assigned": 278,
+          "treat_assigned": 279,
+          "treat_share_pct": 50.09,
+          "drift_from_50_pp": 0.09
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-02",
+          "total_assigned": 527,
+          "ctrl_assigned": 262,
+          "treat_assigned": 265,
+          "treat_share_pct": 50.28,
+          "drift_from_50_pp": 0.28
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-03",
+          "total_assigned": 575,
+          "ctrl_assigned": 290,
+          "treat_assigned": 285,
+          "treat_share_pct": 49.57,
+          "drift_from_50_pp": -0.43
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-04",
+          "total_assigned": 527,
+          "ctrl_assigned": 282,
+          "treat_assigned": 245,
+          "treat_share_pct": 46.49,
+          "drift_from_50_pp": -3.51
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-05",
+          "total_assigned": 535,
+          "ctrl_assigned": 265,
+          "treat_assigned": 270,
+          "treat_share_pct": 50.47,
+          "drift_from_50_pp": 0.47
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-06",
+          "total_assigned": 524,
+          "ctrl_assigned": 264,
+          "treat_assigned": 260,
+          "treat_share_pct": 49.62,
+          "drift_from_50_pp": -0.38
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-07",
+          "total_assigned": 508,
+          "ctrl_assigned": 255,
+          "treat_assigned": 253,
+          "treat_share_pct": 49.8,
+          "drift_from_50_pp": -0.2
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-08",
+          "total_assigned": 528,
+          "ctrl_assigned": 272,
+          "treat_assigned": 256,
+          "treat_share_pct": 48.48,
+          "drift_from_50_pp": -1.52
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-09",
+          "total_assigned": 546,
+          "ctrl_assigned": 275,
+          "treat_assigned": 271,
+          "treat_share_pct": 49.63,
+          "drift_from_50_pp": -0.37
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-10",
+          "total_assigned": 521,
+          "ctrl_assigned": 259,
+          "treat_assigned": 262,
+          "treat_share_pct": 50.29,
+          "drift_from_50_pp": 0.29
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-11",
+          "total_assigned": 488,
+          "ctrl_assigned": 218,
+          "treat_assigned": 270,
+          "treat_share_pct": 55.33,
+          "drift_from_50_pp": 5.33
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-12",
+          "total_assigned": 555,
+          "ctrl_assigned": 271,
+          "treat_assigned": 284,
+          "treat_share_pct": 51.17,
+          "drift_from_50_pp": 1.17
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-13",
+          "total_assigned": 523,
+          "ctrl_assigned": 270,
+          "treat_assigned": 253,
+          "treat_share_pct": 48.37,
+          "drift_from_50_pp": -1.63
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-14",
+          "total_assigned": 569,
+          "ctrl_assigned": 291,
+          "treat_assigned": 278,
+          "treat_share_pct": 48.86,
+          "drift_from_50_pp": -1.14
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-15",
+          "total_assigned": 579,
+          "ctrl_assigned": 298,
+          "treat_assigned": 281,
+          "treat_share_pct": 48.53,
+          "drift_from_50_pp": -1.47
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-16",
+          "total_assigned": 509,
+          "ctrl_assigned": 281,
+          "treat_assigned": 228,
+          "treat_share_pct": 44.79,
+          "drift_from_50_pp": -5.21
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-17",
+          "total_assigned": 562,
+          "ctrl_assigned": 271,
+          "treat_assigned": 291,
+          "treat_share_pct": 51.78,
+          "drift_from_50_pp": 1.78
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-18",
+          "total_assigned": 530,
+          "ctrl_assigned": 258,
+          "treat_assigned": 272,
+          "treat_share_pct": 51.32,
+          "drift_from_50_pp": 1.32
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-19",
+          "total_assigned": 522,
+          "ctrl_assigned": 244,
+          "treat_assigned": 278,
+          "treat_share_pct": 53.26,
+          "drift_from_50_pp": 3.26
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-20",
+          "total_assigned": 554,
+          "ctrl_assigned": 278,
+          "treat_assigned": 276,
+          "treat_share_pct": 49.82,
+          "drift_from_50_pp": -0.18
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-21",
+          "total_assigned": 523,
+          "ctrl_assigned": 273,
+          "treat_assigned": 250,
+          "treat_share_pct": 47.8,
+          "drift_from_50_pp": -2.2
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-22",
+          "total_assigned": 538,
+          "ctrl_assigned": 256,
+          "treat_assigned": 282,
+          "treat_share_pct": 52.42,
+          "drift_from_50_pp": 2.42
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-23",
+          "total_assigned": 513,
+          "ctrl_assigned": 237,
+          "treat_assigned": 276,
+          "treat_share_pct": 53.8,
+          "drift_from_50_pp": 3.8
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-24",
+          "total_assigned": 536,
+          "ctrl_assigned": 287,
+          "treat_assigned": 249,
+          "treat_share_pct": 46.46,
+          "drift_from_50_pp": -3.54
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-25",
+          "total_assigned": 523,
+          "ctrl_assigned": 268,
+          "treat_assigned": 255,
+          "treat_share_pct": 48.76,
+          "drift_from_50_pp": -1.24
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-26",
+          "total_assigned": 516,
+          "ctrl_assigned": 269,
+          "treat_assigned": 247,
+          "treat_share_pct": 47.87,
+          "drift_from_50_pp": -2.13
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-27",
+          "total_assigned": 547,
+          "ctrl_assigned": 276,
+          "treat_assigned": 271,
+          "treat_share_pct": 49.54,
+          "drift_from_50_pp": -0.46
+        },
+        {
+          "campaign_id": "CMP-05",
+          "assigned_date": "2026-02-28",
+          "total_assigned": 565,
+          "ctrl_assigned": 284,
+          "treat_assigned": 281,
+          "treat_share_pct": 49.73,
+          "drift_from_50_pp": -0.27
+        }
+      ]
+    },
+    "tier_simpsons_check": {
+      "title": "SQL Simpson's Paradox Check",
+      "filename": "sql/21_tier_simpsons_check.sql",
+      "sql": "-- Simpson's Paradox Diagnostic Audit by Campaign \u00d7 Customer Tier\n-- Compares within-tier conversion rates and treatment mix share.\n\nSELECT\n    ea.campaign_id,\n    cu.customer_tier,\n    SUM(CASE WHEN ea.variant = 'control' THEN 1 ELSE 0 END) AS ctrl_n,\n    SUM(CASE WHEN ea.variant = 'treatment' THEN 1 ELSE 0 END) AS treat_n,\n    ROUND(100.0 * SUM(CASE WHEN ea.variant = 'treatment' THEN 1 ELSE 0 END) / COUNT(*), 2) AS treat_share_pct,\n    ROUND(100.0 * SUM(CASE WHEN ea.variant = 'control' THEN ce.converted ELSE 0 END) / NULLIF(SUM(CASE WHEN ea.variant = 'control' THEN 1 ELSE 0 END), 0), 2) AS ctrl_cvr_pct,\n    ROUND(100.0 * SUM(CASE WHEN ea.variant = 'treatment' THEN ce.converted ELSE 0 END) / NULLIF(SUM(CASE WHEN ea.variant = 'treatment' THEN 1 ELSE 0 END), 0), 2) AS treat_cvr_pct,\n    ROUND(\n        100.0 * SUM(CASE WHEN ea.variant = 'treatment' THEN ce.converted ELSE 0 END) / NULLIF(SUM(CASE WHEN ea.variant = 'treatment' THEN 1 ELSE 0 END), 0)\n        - 100.0 * SUM(CASE WHEN ea.variant = 'control' THEN ce.converted ELSE 0 END) / NULLIF(SUM(CASE WHEN ea.variant = 'control' THEN 1 ELSE 0 END), 0),\n        2\n    ) AS abs_diff_pp\nFROM experiment_assignments ea\nJOIN customers cu ON cu.customer_id = ea.customer_id\nJOIN conversion_events ce ON ce.assignment_id = ea.assignment_id\nWHERE ea.exposed = 1\nGROUP BY ea.campaign_id, cu.customer_tier\nORDER BY ea.campaign_id, cu.customer_tier;",
+      "columns": [
+        "campaign_id",
+        "customer_tier",
+        "ctrl_n",
+        "treat_n",
+        "treat_share_pct",
+        "ctrl_cvr_pct",
+        "treat_cvr_pct",
+        "abs_diff_pp"
+      ],
+      "rows": [
+        {
+          "campaign_id": "CMP-01",
+          "customer_tier": "New",
+          "ctrl_n": 3630,
+          "treat_n": 3617,
+          "treat_share_pct": 49.91,
+          "ctrl_cvr_pct": 9.23,
+          "treat_cvr_pct": 10.51,
+          "abs_diff_pp": 1.28
+        },
+        {
+          "campaign_id": "CMP-01",
+          "customer_tier": "Occasional",
+          "ctrl_n": 5066,
+          "treat_n": 4955,
+          "treat_share_pct": 49.45,
+          "ctrl_cvr_pct": 10.11,
+          "treat_cvr_pct": 11.34,
+          "abs_diff_pp": 1.24
+        },
+        {
+          "campaign_id": "CMP-01",
+          "customer_tier": "Power User",
+          "ctrl_n": 2878,
+          "treat_n": 2901,
+          "treat_share_pct": 50.2,
+          "ctrl_cvr_pct": 10.53,
+          "treat_cvr_pct": 14.96,
+          "abs_diff_pp": 4.43
+        },
+        {
+          "campaign_id": "CMP-02",
+          "customer_tier": "New",
+          "ctrl_n": 2932,
+          "treat_n": 3000,
+          "treat_share_pct": 50.57,
+          "ctrl_cvr_pct": 5.18,
+          "treat_cvr_pct": 6.73,
+          "abs_diff_pp": 1.55
+        },
+        {
+          "campaign_id": "CMP-02",
+          "customer_tier": "Occasional",
+          "ctrl_n": 3901,
+          "treat_n": 4032,
+          "treat_share_pct": 50.83,
+          "ctrl_cvr_pct": 6.38,
+          "treat_cvr_pct": 6.82,
+          "abs_diff_pp": 0.44
+        },
+        {
+          "campaign_id": "CMP-02",
+          "customer_tier": "Power User",
+          "ctrl_n": 2395,
+          "treat_n": 2343,
+          "treat_share_pct": 49.45,
+          "ctrl_cvr_pct": 6.26,
+          "treat_cvr_pct": 7.98,
+          "abs_diff_pp": 1.72
+        },
+        {
+          "campaign_id": "CMP-03",
+          "customer_tier": "New",
+          "ctrl_n": 3553,
+          "treat_n": 1573,
+          "treat_share_pct": 30.69,
+          "ctrl_cvr_pct": 3.86,
+          "treat_cvr_pct": 3.37,
+          "abs_diff_pp": -0.49
+        },
+        {
+          "campaign_id": "CMP-03",
+          "customer_tier": "Occasional",
+          "ctrl_n": 3376,
+          "treat_n": 3737,
+          "treat_share_pct": 52.54,
+          "ctrl_cvr_pct": 5.54,
+          "treat_cvr_pct": 5.22,
+          "abs_diff_pp": -0.32
+        },
+        {
+          "campaign_id": "CMP-03",
+          "customer_tier": "Power User",
+          "ctrl_n": 1016,
+          "treat_n": 3117,
+          "treat_share_pct": 75.42,
+          "ctrl_cvr_pct": 8.66,
+          "treat_cvr_pct": 8.44,
+          "abs_diff_pp": -0.22
+        },
+        {
+          "campaign_id": "CMP-04",
+          "customer_tier": "New",
+          "ctrl_n": 780,
+          "treat_n": 839,
+          "treat_share_pct": 51.82,
+          "ctrl_cvr_pct": 4.62,
+          "treat_cvr_pct": 5.01,
+          "abs_diff_pp": 0.39
+        },
+        {
+          "campaign_id": "CMP-04",
+          "customer_tier": "Occasional",
+          "ctrl_n": 1127,
+          "treat_n": 1119,
+          "treat_share_pct": 49.82,
+          "ctrl_cvr_pct": 5.68,
+          "treat_cvr_pct": 5.36,
+          "abs_diff_pp": -0.32
+        },
+        {
+          "campaign_id": "CMP-04",
+          "customer_tier": "Power User",
+          "ctrl_n": 637,
+          "treat_n": 659,
+          "treat_share_pct": 50.85,
+          "ctrl_cvr_pct": 5.02,
+          "treat_cvr_pct": 7.89,
+          "abs_diff_pp": 2.87
+        },
+        {
+          "campaign_id": "CMP-05",
+          "customer_tier": "New",
+          "ctrl_n": 2274,
+          "treat_n": 2265,
+          "treat_share_pct": 49.9,
+          "ctrl_cvr_pct": 12.14,
+          "treat_cvr_pct": 9.09,
+          "abs_diff_pp": -3.04
+        },
+        {
+          "campaign_id": "CMP-05",
+          "customer_tier": "Occasional",
+          "ctrl_n": 3181,
+          "treat_n": 3159,
+          "treat_share_pct": 49.83,
+          "ctrl_cvr_pct": 13.3,
+          "treat_cvr_pct": 11.3,
+          "abs_diff_pp": -2.0
+        },
+        {
+          "campaign_id": "CMP-05",
+          "customer_tier": "Power User",
+          "ctrl_n": 1882,
+          "treat_n": 1822,
+          "treat_share_pct": 49.19,
+          "ctrl_cvr_pct": 14.4,
+          "treat_cvr_pct": 12.9,
+          "abs_diff_pp": -1.5
+        }
+      ]
     }
   },
   "bi_files": [
     {
       "file": "bi_exports/fact_experiments.csv",
       "desc": "Star-schema fact table sliced by campaign, variant, region, device, tier"
+    },
+    {
+      "file": "bi_exports/fact_payments.csv",
+      "desc": "Payment transactions fact table by campaign, method, status, and retry flag"
     },
     {
       "file": "bi_exports/fact_daily_trends.csv",

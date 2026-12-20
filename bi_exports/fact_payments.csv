@@ -1,0 +1,155 @@
+campaign_id,payment_method,transaction_status,is_retry,transactions,amount_usd,processing_fee_usd
+CMP-01,Bank Transfer,declined,0,20,1590.29,0.0
+CMP-01,Bank Transfer,declined,1,5,443.51,0.0
+CMP-01,Bank Transfer,failed,0,137,11806.04,0.0
+CMP-01,Bank Transfer,failed,1,34,2963.61,0.0
+CMP-01,Bank Transfer,refunded,0,6,503.43,1.8900000000000001
+CMP-01,Bank Transfer,refunded,1,1,66.02,0.26
+CMP-01,Bank Transfer,succeeded,0,274,24555.95,363.2
+CMP-01,Bank Transfer,succeeded,1,26,2359.26,34.79
+CMP-01,Card,declined,0,213,17401.11,0.0
+CMP-01,Card,declined,1,67,5314.0,0.0
+CMP-01,Card,failed,0,167,12999.44,0.0
+CMP-01,Card,failed,1,36,2950.78,0.0
+CMP-01,Card,refunded,0,17,1581.21,12.7
+CMP-01,Card,refunded,1,1,87.21,0.7
+CMP-01,Card,succeeded,0,598,53892.08,1736.95
+CMP-01,Card,succeeded,1,65,5580.38,180.78
+CMP-01,Pay Later,declined,0,142,11711.37,0.0
+CMP-01,Pay Later,declined,1,35,2596.14,0.0
+CMP-01,Pay Later,failed,0,49,3923.03,0.0
+CMP-01,Pay Later,failed,1,15,1048.28,0.0
+CMP-01,Pay Later,refunded,0,5,339.47,3.16
+CMP-01,Pay Later,refunded,1,1,135.25,1.17
+CMP-01,Pay Later,succeeded,0,330,30794.28,1101.01
+CMP-01,Pay Later,succeeded,1,35,3395.4,120.88
+CMP-01,PayPal Wallet,declined,0,288,25000.79,0.0
+CMP-01,PayPal Wallet,declined,1,80,6579.54,0.0
+CMP-01,PayPal Wallet,failed,0,386,32016.33,0.0
+CMP-01,PayPal Wallet,failed,1,103,8420.31,0.0
+CMP-01,PayPal Wallet,refunded,0,42,3623.41,25.74
+CMP-01,PayPal Wallet,refunded,1,1,20.85,0.2
+CMP-01,PayPal Wallet,succeeded,0,1009,89559.81,2532.76
+CMP-01,PayPal Wallet,succeeded,1,115,10669.67,300.17
+CMP-02,Bank Transfer,declined,0,17,1467.95,0.0
+CMP-02,Bank Transfer,declined,1,12,852.97,0.0
+CMP-02,Bank Transfer,failed,0,83,7202.849999999999,0.0
+CMP-02,Bank Transfer,failed,1,32,2531.08,0.0
+CMP-02,Bank Transfer,refunded,0,1,169.75,0.57
+CMP-02,Bank Transfer,refunded,1,1,134.79,0.47
+CMP-02,Bank Transfer,succeeded,0,127,15682.97,219.98
+CMP-02,Bank Transfer,succeeded,1,14,1726.71,24.23
+CMP-02,Card,declined,0,127,9943.93,0.0
+CMP-02,Card,declined,1,43,3499.4,0.0
+CMP-02,Card,failed,0,103,9236.77,0.0
+CMP-02,Card,failed,1,30,2245.42,0.0
+CMP-02,Card,refunded,0,11,1296.64,10.19
+CMP-02,Card,succeeded,0,296,37919.42,1184.68
+CMP-02,Card,succeeded,1,30,3786.96,118.43
+CMP-02,Pay Later,declined,0,148,14555.99,0.0
+CMP-02,Pay Later,declined,1,42,3790.15,0.0
+CMP-02,Pay Later,failed,0,61,5952.07,0.0
+CMP-02,Pay Later,failed,1,11,1172.15,0.0
+CMP-02,Pay Later,refunded,0,10,1771.56,15.059999999999999
+CMP-02,Pay Later,refunded,1,2,209.0,1.8399999999999999
+CMP-02,Pay Later,succeeded,0,281,37104.97,1285.69
+CMP-02,Pay Later,succeeded,1,38,4895.79,169.97
+CMP-02,PayPal Wallet,declined,0,112,9642.14,0.0
+CMP-02,PayPal Wallet,declined,1,31,2085.97,0.0
+CMP-02,PayPal Wallet,failed,0,177,15931.41,0.0
+CMP-02,PayPal Wallet,failed,1,39,3148.49,0.0
+CMP-02,PayPal Wallet,refunded,0,13,1465.27,10.1
+CMP-02,PayPal Wallet,refunded,1,2,247.2,1.69
+CMP-02,PayPal Wallet,succeeded,0,341,43549.86,1186.73
+CMP-02,PayPal Wallet,succeeded,1,48,6250.7300000000005,170.09
+CMP-03,Bank Transfer,declined,0,24,1689.32,0.0
+CMP-03,Bank Transfer,declined,1,5,322.08,0.0
+CMP-03,Bank Transfer,failed,0,87,6476.91,0.0
+CMP-03,Bank Transfer,failed,1,34,2444.37,0.0
+CMP-03,Bank Transfer,refunded,0,2,150.31,0.5800000000000001
+CMP-03,Bank Transfer,succeeded,0,117,7282.9,116.64
+CMP-03,Bank Transfer,succeeded,1,16,939.0,15.28
+CMP-03,Card,declined,0,115,9244.21,0.0
+CMP-03,Card,declined,1,39,3195.7,0.0
+CMP-03,Card,failed,0,96,7789.82,0.0
+CMP-03,Card,failed,1,30,2641.01,0.0
+CMP-03,Card,refunded,0,14,921.0600000000001,7.72
+CMP-03,Card,refunded,1,2,215.06,1.7
+CMP-03,Card,succeeded,0,248,16387.57,548.01
+CMP-03,Card,succeeded,1,29,2110.92,69.71
+CMP-03,Pay Later,declined,0,78,6010.07,0.0
+CMP-03,Pay Later,declined,1,19,1534.27,0.0
+CMP-03,Pay Later,failed,0,26,1948.34,0.0
+CMP-03,Pay Later,failed,1,8,508.59,0.0
+CMP-03,Pay Later,refunded,0,2,202.93,1.79
+CMP-03,Pay Later,refunded,1,2,92.24000000000001,0.9199999999999999
+CMP-03,Pay Later,succeeded,0,125,8402.39,312.61
+CMP-03,Pay Later,succeeded,1,16,1050.51,39.21
+CMP-03,PayPal Wallet,declined,0,102,8557.52,0.0
+CMP-03,PayPal Wallet,declined,1,29,2388.6,0.0
+CMP-03,PayPal Wallet,failed,0,164,13267.26,0.0
+CMP-03,PayPal Wallet,failed,1,52,4641.23,0.0
+CMP-03,PayPal Wallet,refunded,0,6,307.49,2.36
+CMP-03,PayPal Wallet,refunded,1,1,34.8,0.29
+CMP-03,PayPal Wallet,succeeded,0,313,21395.43,626.57
+CMP-03,PayPal Wallet,succeeded,1,30,2005.35,58.94
+CMP-04,Bank Transfer,declined,0,2,162.01,0.0
+CMP-04,Bank Transfer,declined,1,3,163.23000000000002,0.0
+CMP-04,Bank Transfer,failed,0,32,2737.2799999999997,0.0
+CMP-04,Bank Transfer,failed,1,9,731.69,0.0
+CMP-04,Bank Transfer,refunded,0,1,115.13,0.41
+CMP-04,Bank Transfer,succeeded,0,32,4949.32,67.39
+CMP-04,Bank Transfer,succeeded,1,2,202.14999999999998,2.92
+CMP-04,Card,declined,0,40,3535.3,0.0
+CMP-04,Card,declined,1,14,1347.7,0.0
+CMP-04,Card,failed,0,34,2977.67,0.0
+CMP-04,Card,failed,1,13,1073.33,0.0
+CMP-04,Card,refunded,0,4,496.28,3.8899999999999997
+CMP-04,Card,refunded,1,1,124.92,0.98
+CMP-04,Card,succeeded,0,71,10295.07,318.84
+CMP-04,Card,succeeded,1,4,674.55,20.69
+CMP-04,Pay Later,declined,0,29,3071.59,0.0
+CMP-04,Pay Later,declined,1,7,782.4,0.0
+CMP-04,Pay Later,failed,0,5,434.90999999999997,0.0
+CMP-04,Pay Later,failed,1,5,327.96,0.0
+CMP-04,Pay Later,refunded,0,1,147.3,1.26
+CMP-04,Pay Later,succeeded,0,45,7272.74,248.5
+CMP-04,Pay Later,succeeded,1,5,748.69,25.71
+CMP-04,PayPal Wallet,declined,0,30,2764.43,0.0
+CMP-04,PayPal Wallet,declined,1,10,794.28,0.0
+CMP-04,PayPal Wallet,failed,0,51,4505.04,0.0
+CMP-04,PayPal Wallet,failed,1,13,1258.3899999999999,0.0
+CMP-04,PayPal Wallet,refunded,0,3,440.21000000000004,2.96
+CMP-04,PayPal Wallet,succeeded,0,109,15630.07,421.85
+CMP-04,PayPal Wallet,succeeded,1,8,1005.82,27.44
+CMP-05,Bank Transfer,declined,0,30,2101.03,0.0
+CMP-05,Bank Transfer,declined,1,6,472.4,0.0
+CMP-05,Bank Transfer,failed,0,118,9503.09,0.0
+CMP-05,Bank Transfer,failed,1,30,2398.33,0.0
+CMP-05,Bank Transfer,refunded,0,5,303.1,1.22
+CMP-05,Bank Transfer,refunded,1,2,183.79000000000002,0.6799999999999999
+CMP-05,Bank Transfer,succeeded,0,215,15023.0,234.08
+CMP-05,Bank Transfer,succeeded,1,25,1887.74,28.91
+CMP-05,Card,declined,0,168,13635.46,0.0
+CMP-05,Card,declined,1,58,4641.26,0.0
+CMP-05,Card,failed,0,146,12278.25,0.0
+CMP-05,Card,failed,1,35,2504.92,0.0
+CMP-05,Card,refunded,0,19,1494.09,12.21
+CMP-05,Card,refunded,1,2,161.34,1.31
+CMP-05,Card,succeeded,0,507,37893.57,1247.22
+CMP-05,Card,succeeded,1,58,4723.93,153.91
+CMP-05,Pay Later,declined,0,122,9202.26,0.0
+CMP-05,Pay Later,declined,1,27,1957.09,0.0
+CMP-05,Pay Later,failed,0,51,4145.66,0.0
+CMP-05,Pay Later,failed,1,16,1212.97,0.0
+CMP-05,Pay Later,refunded,0,5,277.12,2.65
+CMP-05,Pay Later,succeeded,0,230,16439.9,606.6
+CMP-05,Pay Later,succeeded,1,33,2473.77,90.72
+CMP-05,PayPal Wallet,declined,0,136,10004.64,0.0
+CMP-05,PayPal Wallet,declined,1,39,2609.4700000000003,0.0
+CMP-05,PayPal Wallet,failed,0,214,16373.03,0.0
+CMP-05,PayPal Wallet,failed,1,45,3324.83,0.0
+CMP-05,PayPal Wallet,refunded,0,26,2185.88,15.58
+CMP-05,PayPal Wallet,refunded,1,3,290.57,2.0300000000000002
+CMP-05,PayPal Wallet,succeeded,0,577,42542.67,1232.29
+CMP-05,PayPal Wallet,succeeded,1,61,4084.19,120.03999999999999

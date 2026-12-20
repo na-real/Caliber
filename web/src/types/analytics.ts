@@ -172,6 +172,33 @@ export interface SqlQueryResult {
   rows: Record<string, string | number | null>[];
 }
 
+export interface PaymentKpis {
+  total_attempts: number;
+  succeeded_txns: number;
+  failed_txns: number;
+  refunded_txns: number;
+  success_rate_pct: number;
+  failure_rate_pct: number;
+  refund_rate_pct: number;
+  succeeded_gmv_usd: number;
+  total_fees_usd: number;
+  retry_attempts: number;
+  retry_recovered_txns: number;
+  retry_recovery_rate_pct: number;
+  recovered_gmv_usd: number;
+}
+
+export interface PaymentsPayload {
+  kpis: PaymentKpis;
+  methods: Record<string, string | number | null>[];
+  failure_reasons: Record<string, string | number | null>[];
+  retries: Record<string, string | number | null>[];
+  daily_gmv: Record<string, string | number | null>[];
+  rfm_segments: Record<string, string | number | null>[];
+  device_failure_matrix: Record<string, string | number | null>[];
+  channel_mix: Record<string, string | number | null>[];
+}
+
 export interface AnalyticsPayload {
   meta: {
     project: string;
@@ -180,6 +207,8 @@ export interface AnalyticsPayload {
     engine: string;
     total_customers: number;
     total_assignments: number;
+    total_transactions?: number;
+    sql_query_count?: number;
   };
   overview: {
     total_exposed: number;
@@ -196,6 +225,7 @@ export interface AnalyticsPayload {
   experiments: Experiment[];
   recommendations: Recommendation[];
   region_channel_matrix: MatrixCell[];
+  payments: PaymentsPayload;
   sql_queries: Record<string, SqlQueryResult>;
   bi_files: { file: string; desc: string }[];
 }

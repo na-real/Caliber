@@ -1,9 +1,10 @@
 """
-Deterministic synthetic dataset generator for the Marketing Campaign Analytics
-& A/B Testing Workbench.
+Deterministic benchmark dataset generator for the PayPulse / Caliber
+Marketing, Payments & A/B Testing Workbench.
 
-Produces realistic customer, campaign, assignment, and conversion event tables
-modeling five distinct real-world experimentation outcomes:
+Produces realistic customer, campaign, assignment, conversion event, and
+payment transaction tables modeling five distinct real-world experimentation
+outcomes:
   - CMP-01: Clear statistical winner (Ship)
   - CMP-02: Modest CVR lift + strong AOV uplift (Ship with guardrail)
   - CMP-03: Sample Ratio Mismatch (SRM) + Simpson's Paradox (Hold / Debug)
@@ -390,6 +391,171 @@ def generate_experiments(
     return pd.concat(all_assignments, ignore_index=True), pd.concat(all_events, ignore_index=True)
 
 
+PAYMENT_METHODS = ["PayPal Wallet", "Card", "Bank Transfer", "Pay Later"]
+METHOD_FEES = {
+    "PayPal Wallet": (0.0249, 0.30),
+    "Card": (0.0289, 0.30),
+    "Bank Transfer": (0.0120, 0.25),
+    "Pay Later": (0.0320, 0.35),
+}
+FAILURE_REASONS_BY_METHOD = {
+    "Card": (
+        ["Issuer Declined", "Insufficient Funds", "Card Expired", "3DS Auth Failed", "Risk Hold", "Network Timeout"],
+        [0.34, 0.24, 0.14, 0.14, 0.08, 0.06],
+    ),
+    "PayPal Wallet": (
+        ["Insufficient Funds", "Risk Hold", "Network Timeout", "Issuer Declined"],
+        [0.42, 0.28, 0.18, 0.12],
+    ),
+    "Bank Transfer": (
+        ["Insufficient Funds", "Network Timeout", "Risk Hold"],
+        [0.54, 0.30, 0.16],
+    ),
+    "Pay Later": (
+        ["Risk Hold", "Issuer Declined", "Network Timeout", "Insufficient Funds"],
+        [0.46, 0.24, 0.16, 0.14],
+    ),
+}
+
+
+def generate_payment_transactions(
+    rng: np.random.Generator,
+    assignments: pd.DataFrame,
+    events: pd.DataFrame,
+) -> pd.DataFrame:
+    """
+    Generate payment-level transactions for converted orders (succeeded/refunded)
+    plus realistic failed/declined checkout attempts and retry recoveries.
+    Uses its own RNG stream so upstream A/B test draws remain unchanged.
+    """
+    merged = events.merge(
+        assignments[["assignment_id", "variant"]],
+        on="assignment_id",
+        how="left",
+    )
+
+    conv_df = merged[merged["converted"] == 1].copy()
+    # Non-converted clicks produce a subset of failed/declined payment attempts
+    click_fail_pool = merged[(merged["clicked"] == 1) & (merged["converted"] == 0)]
+    fail_sample = click_fail_pool.sample(frac=0.26, random_state=SEED + 101).copy()
+
+    rows: list[dict] = []
+    txn_id = 500001
+
+    def pick_method(cid: str, variant: str) -> str:
+        if cid == "CMP-02" and variant == "treatment":
+            probs = [0.30, 0.24, 0.10, 0.36]  # Pay Later Email drives Pay Later adoption
+        elif cid == "CMP-01":
+            probs = [0.46, 0.28, 0.12, 0.14]
+        else:
+            probs = [0.38, 0.33, 0.15, 0.14]
+        return str(rng.choice(PAYMENT_METHODS, p=probs))
+
+    def calc_fee(method: str, amount: float) -> float:
+        pct, fixed = METHOD_FEES[method]
+        return round(amount * pct + fixed, 2)
+
+    refund_prob_map = {
+        "CMP-01": 0.024,
+        "CMP-02": 0.028,
+        "CMP-03": 0.036,
+        "CMP-04": 0.029,
+        "CMP-05": 0.039,
+    }
+
+    # 1) Converted orders -> succeeded (or refunded), with ~11% preceded by a failed retry attempt
+    for rec in conv_df.itertuples(index=False):
+        method = pick_method(rec.campaign_id, rec.variant)
+        amount = float(rec.order_value_usd)
+        fee = calc_fee(method, amount)
+        had_retry = rng.random() < 0.11
+
+        if had_retry:
+            reasons, r_probs = FAILURE_REASONS_BY_METHOD[method]
+            reason = str(rng.choice(reasons, p=r_probs))
+            fail_status = "declined" if reason in ("Issuer Declined", "Card Expired", "Risk Hold") else "failed"
+            rows.append({
+                "transaction_id": txn_id,
+                "event_id": int(rec.event_id),
+                "assignment_id": int(rec.assignment_id),
+                "campaign_id": rec.campaign_id,
+                "customer_id": int(rec.customer_id),
+                "transaction_date": rec.event_date,
+                "payment_method": method,
+                "transaction_status": fail_status,
+                "failure_reason": reason,
+                "is_retry": 0,
+                "retry_attempt": 0,
+                "amount_usd": amount,
+                "processing_fee_usd": 0.0,
+            })
+            txn_id += 1
+
+        is_refund = rng.random() < refund_prob_map.get(rec.campaign_id, 0.028)
+        rows.append({
+            "transaction_id": txn_id,
+            "event_id": int(rec.event_id),
+            "assignment_id": int(rec.assignment_id),
+            "campaign_id": rec.campaign_id,
+            "customer_id": int(rec.customer_id),
+            "transaction_date": rec.event_date,
+            "payment_method": method,
+            "transaction_status": "refunded" if is_refund else "succeeded",
+            "failure_reason": "Customer Refund" if is_refund else None,
+            "is_retry": 1 if had_retry else 0,
+            "retry_attempt": 1 if had_retry else 0,
+            "amount_usd": amount,
+            "processing_fee_usd": round(fee * (0.25 if is_refund else 1.0), 2),
+        })
+        txn_id += 1
+
+    # 2) Abandoned-at-payment attempts -> failed/declined, some with an unsuccessful retry
+    for rec in fail_sample.itertuples(index=False):
+        method = pick_method(rec.campaign_id, rec.variant)
+        reasons, r_probs = FAILURE_REASONS_BY_METHOD[method]
+        reason = str(rng.choice(reasons, p=r_probs))
+        fail_status = "declined" if reason in ("Issuer Declined", "Card Expired", "Risk Hold") else "failed"
+        amount = float(np.round(rng.lognormal(np.log(82.0) - 0.5 * 0.42**2, 0.42), 2))
+        rows.append({
+            "transaction_id": txn_id,
+            "event_id": int(rec.event_id),
+            "assignment_id": int(rec.assignment_id),
+            "campaign_id": rec.campaign_id,
+            "customer_id": int(rec.customer_id),
+            "transaction_date": rec.event_date,
+            "payment_method": method,
+            "transaction_status": fail_status,
+            "failure_reason": reason,
+            "is_retry": 0,
+            "retry_attempt": 0,
+            "amount_usd": amount,
+            "processing_fee_usd": 0.0,
+        })
+        txn_id += 1
+
+        if rng.random() < 0.34:
+            retry_reason = str(rng.choice(reasons, p=r_probs))
+            retry_status = "declined" if retry_reason in ("Issuer Declined", "Card Expired", "Risk Hold") else "failed"
+            rows.append({
+                "transaction_id": txn_id,
+                "event_id": int(rec.event_id),
+                "assignment_id": int(rec.assignment_id),
+                "campaign_id": rec.campaign_id,
+                "customer_id": int(rec.customer_id),
+                "transaction_date": rec.event_date,
+                "payment_method": method,
+                "transaction_status": retry_status,
+                "failure_reason": retry_reason,
+                "is_retry": 1,
+                "retry_attempt": 1,
+                "amount_usd": amount,
+                "processing_fee_usd": 0.0,
+            })
+            txn_id += 1
+
+    return pd.DataFrame(rows)
+
+
 def main() -> None:
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(SEED)
@@ -398,16 +564,22 @@ def main() -> None:
     customers = generate_customers(rng, n_customers=42000)
     assignments, events = generate_experiments(rng, customers, campaigns)
 
+    # Isolated RNG stream for payment transactions so A/B test metrics stay identical
+    pay_rng = np.random.default_rng(SEED + 101)
+    payments = generate_payment_transactions(pay_rng, assignments, events)
+
     campaigns.to_csv(RAW_DIR / "campaigns.csv", index=False)
     customers.to_csv(RAW_DIR / "customers.csv", index=False)
     assignments.to_csv(RAW_DIR / "experiment_assignments.csv", index=False)
     events.to_csv(RAW_DIR / "conversion_events.csv", index=False)
+    payments.to_csv(RAW_DIR / "payment_transactions.csv", index=False)
 
     print(f"Generated datasets in {RAW_DIR}:")
     print(f"  campaigns:   {len(campaigns):,}")
     print(f"  customers:   {len(customers):,}")
     print(f"  assignments: {len(assignments):,}")
     print(f"  events:      {len(events):,}")
+    print(f"  payments:    {len(payments):,}")
 
 
 if __name__ == "__main__":

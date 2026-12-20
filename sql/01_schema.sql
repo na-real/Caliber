@@ -1,6 +1,7 @@
--- Normalized star-inspired schema for PayPal-style marketing analytics & A/B testing
--- Engine: SQLite 3 (compatible with PostgreSQL / DuckDB with minor syntax changes)
+-- Normalized star-inspired schema for PayPulse marketing, payments & A/B testing
+-- Engine: SQLite 3 (see 00_postgres_schema.sql for PostgreSQL DDL)
 
+DROP TABLE IF EXISTS payment_transactions;
 DROP TABLE IF EXISTS conversion_events;
 DROP TABLE IF EXISTS experiment_assignments;
 DROP TABLE IF EXISTS campaigns;
@@ -61,8 +62,27 @@ CREATE TABLE conversion_events (
     net_revenue_usd  REAL NOT NULL DEFAULT 0.0
 );
 
+CREATE TABLE payment_transactions (
+    transaction_id     INTEGER PRIMARY KEY,
+    event_id           INTEGER NOT NULL REFERENCES conversion_events(event_id),
+    assignment_id      INTEGER NOT NULL REFERENCES experiment_assignments(assignment_id),
+    campaign_id        TEXT NOT NULL REFERENCES campaigns(campaign_id),
+    customer_id        INTEGER NOT NULL REFERENCES customers(customer_id),
+    transaction_date   TEXT NOT NULL,
+    payment_method     TEXT NOT NULL CHECK (payment_method IN ('PayPal Wallet', 'Card', 'Bank Transfer', 'Pay Later')),
+    transaction_status TEXT NOT NULL CHECK (transaction_status IN ('succeeded', 'failed', 'declined', 'refunded')),
+    failure_reason     TEXT,
+    is_retry           INTEGER NOT NULL CHECK (is_retry IN (0, 1)),
+    retry_attempt      INTEGER NOT NULL DEFAULT 0,
+    amount_usd         REAL NOT NULL DEFAULT 0.0,
+    processing_fee_usd REAL NOT NULL DEFAULT 0.0
+);
+
 CREATE INDEX idx_assignments_campaign_variant ON experiment_assignments (campaign_id, variant);
 CREATE INDEX idx_assignments_customer ON experiment_assignments (customer_id);
 CREATE INDEX idx_events_campaign_date ON conversion_events (campaign_id, event_date);
 CREATE INDEX idx_events_customer ON conversion_events (customer_id);
 CREATE INDEX idx_customers_segment ON customers (region, device_type, customer_tier);
+CREATE INDEX idx_payments_campaign_status ON payment_transactions (campaign_id, transaction_status);
+CREATE INDEX idx_payments_method_status ON payment_transactions (payment_method, transaction_status);
+CREATE INDEX idx_payments_customer_date ON payment_transactions (customer_id, transaction_date);
