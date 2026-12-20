@@ -41,11 +41,11 @@ export default function App() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#003087] font-mono text-sm font-bold text-white">
-              P
+              C
             </div>
             <div>
               <h1 className="text-sm font-semibold tracking-tight text-slate-900 sm:text-base">
-                PayPulse <span className="font-normal text-slate-400">/</span>{' '}
+                Caliber <span className="font-normal text-slate-400">/</span>{' '}
                 <span className="font-medium text-slate-600">Marketing, Payments &amp; A/B Workbench</span>
               </h1>
               <p className="text-[11px] text-slate-500">
@@ -132,7 +132,7 @@ export default function App() {
 
       <footer className="border-t border-slate-200 bg-white py-4">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 text-[11px] text-slate-500 sm:px-6">
-          <span>PayPulse (Caliber Engine) · Marketing, Payments &amp; Experimentation Analytics</span>
+          <span>Caliber · Marketing, Payments &amp; Experimentation Analytics</span>
           <span className="font-mono">
             Modeled benchmark dataset (seed 20260417) · Updated {data.meta.generated_at}
           </span>

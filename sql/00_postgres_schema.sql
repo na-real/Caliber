@@ -1,4 +1,4 @@
--- PostgreSQL 15+ Schema DDL for PayPulse (Marketing, Payments & A/B Experimentation)
+-- PostgreSQL 15+ Schema DDL for Caliber (Marketing, Payments & A/B Experimentation)
 -- Mirrors sql/01_schema.sql with native PostgreSQL types and constraints.
 
 DROP TABLE IF EXISTS payment_transactions;

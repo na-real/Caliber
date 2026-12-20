@@ -1,6 +1,6 @@
 # Project Handoff Summary
 
-**Project:** `PayPulse (Caliber Engine) — Marketing, Payments & A/B Experimentation Workbench`  
+**Project:** `Caliber — Marketing, Payments & A/B Experimentation Workbench`  
 **Path:** `C:\Users\Vandita Mamgain\.gemini\antigravity\scratch\marketing-ab-dashboard`  
 **Stack:** SQLite 3 + PostgreSQL 15+ DDL, Python 3.13 (`numpy`, `pandas`, `scipy`, `flask`), Vite + React 18 + TypeScript + Tailwind CSS + Three.js.
 

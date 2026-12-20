@@ -1,6 +1,6 @@
 {
   "meta": {
-    "project": "PayPulse \u2014 Marketing, Payments & A/B Experimentation Workbench",
+    "project": "Caliber \u2014 Marketing, Payments & A/B Experimentation Workbench",
     "generated_at": "2026-12-20 19:36 UTC",
     "window": "2026-02-01 to 2026-02-28 (28 days)",
     "engine": "SQLite 3 / PostgreSQL DDL + Python 3.13 (pandas, numpy, scipy, Flask)",

@@ -1,4 +1,4 @@
--- Normalized star-inspired schema for PayPulse marketing, payments & A/B testing
+-- Normalized star-inspired schema for Caliber marketing, payments & A/B testing
 -- Engine: SQLite 3 (see 00_postgres_schema.sql for PostgreSQL DDL)
 
 DROP TABLE IF EXISTS payment_transactions;

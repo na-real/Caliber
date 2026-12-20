@@ -1,5 +1,5 @@
 """
-Deterministic benchmark dataset generator for the PayPulse / Caliber
+Deterministic benchmark dataset generator for the Caliber
 Marketing, Payments & A/B Testing Workbench.
 
 Produces realistic customer, campaign, assignment, conversion event, and

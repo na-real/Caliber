@@ -1,5 +1,5 @@
 """
-Automated Weekly Executive Digest Generator for PayPulse.
+Automated Weekly Executive Digest Generator for Caliber.
 
 Reads the latest processed analytics payload (web/src/data/analytics.json)
 and writes clean Markdown and standalone HTML executive reports to reports/.
@@ -35,7 +35,7 @@ def build_markdown(data: dict) -> str:
     rfm = data["payments"]["rfm_segments"]
 
     lines = [
-        "# PayPulse — Automated Weekly Executive Digest",
+        "# Caliber — Automated Weekly Executive Digest",
         "",
         f"**Generated:** {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}  ",
         f"**Reporting Window:** {meta['window']}  ",
@@ -151,7 +151,7 @@ def build_html(data: dict) -> str:
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>PayPulse Weekly Executive Digest</title>
+<title>Caliber Weekly Executive Digest</title>
 <style>
   body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f6f7f9; color: #0f172a; margin: 0; padding: 32px; }}
   .wrap {{ max-width: 960px; margin: 0 auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 32px; }}
@@ -169,7 +169,7 @@ def build_html(data: dict) -> str:
 </head>
 <body>
   <div class="wrap">
-    <h1>PayPulse — Weekly Executive Digest</h1>
+    <h1>Caliber — Weekly Executive Digest</h1>
     <div class="sub">{html.escape(data['meta']['window'])} · Generated {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}</div>
     <div class="grid">
       <div class="card"><div class="label">Succeeded GMV</div><div class="val">{_fmt_usd(pk['succeeded_gmv_usd'])}</div></div>

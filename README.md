@@ -1,6 +1,6 @@
-# PayPulse — Marketing, Payments & A/B Experimentation Workbench
+# Caliber — Marketing, Payments & A/B Experimentation Workbench
 
-An end-to-end fintech analytics platform combining **Caliber's** rigorous A/B testing engine & interactive **3D Three.js** workbench with **PayPulse's** payment reliability layer, **20 analytical SQL queries** (SQLite + PostgreSQL DDL), a lightweight **Flask REST API**, and **automated weekly executive digests**.
+An end-to-end fintech analytics platform combining a rigorous **A/B testing engine**, interactive **3D Three.js** workbench, **payment reliability analytics**, **20 analytical SQL queries** (SQLite + PostgreSQL DDL), a lightweight **Flask REST API**, and **automated weekly executive digests**.
 
 > **Why this project exists:** Built to cover core fintech Marketing & Payments Analytics workflows — **SQL (20 queries + PostgreSQL DDL)**, **Python (`pandas` / `numpy` / `scipy` / `Flask`)**, **hypothesis testing & experimentation rigor**, **payment authorization & retry recovery analytics**, **automated reporting**, and **Tableau/Power BI star-schema exports** — inside a crisp architectural **3D web workbench**.
 

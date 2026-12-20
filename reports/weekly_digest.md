@@ -1,6 +1,6 @@
-# PayPulse — Automated Weekly Executive Digest
+# Caliber — Automated Weekly Executive Digest
 
-**Generated:** 2026-12-20 19:36 UTC  
+**Generated:** 2026-12-20 19:54 UTC  
 **Reporting Window:** 2026-02-01 to 2026-02-28 (28 days)  
 **Engine:** SQLite 3 / PostgreSQL DDL + Python 3.13 (pandas, numpy, scipy, Flask)
 

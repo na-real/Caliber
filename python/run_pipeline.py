@@ -1,5 +1,5 @@
 """
-End-to-end analytics pipeline for PayPulse (Caliber A/B Testing Engine):
+End-to-end analytics pipeline for Caliber:
   1. Generates deterministic campaign, experiment & payment datasets (if missing)
   2. Loads normalized tables (including payment_transactions) into SQLite
   3. Executes all 20 analytical SQL queries in sql/
@@ -307,7 +307,7 @@ def main() -> None:
 
     payload = {
         "meta": {
-            "project": "PayPulse — Marketing, Payments & A/B Experimentation Workbench",
+            "project": "Caliber — Marketing, Payments & A/B Experimentation Workbench",
             "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
             "window": "2026-02-01 to 2026-02-28 (28 days)",
             "engine": "SQLite 3 / PostgreSQL DDL + Python 3.13 (pandas, numpy, scipy, Flask)",
