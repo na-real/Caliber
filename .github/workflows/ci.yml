@@ -230,6 +230,30 @@ jobs:
           CALIBER_TEST_MAINT_URL: postgresql://caliber_maintenance_runtime:ci_ephemeral_maint_pw@127.0.0.1:5432/caliber_test
         run: python -m unittest tests.test_postgres_auth_hardening -v
 
+      - name: Apply Migration 004 and run Phase 4B-0 security fix tests
+        env:
+          PGPASSWORD: ci_ephemeral_migrator_pw
+          CALIBER_TEST_ADMIN_URL: postgresql://caliber_migrator:ci_ephemeral_migrator_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_RUNTIME_URL: postgresql://caliber_runtime:ci_ephemeral_runtime_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_VERIFIER_URL: postgresql://caliber_verifier_runtime:ci_ephemeral_verifier_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_SESSION_URL: postgresql://caliber_session_runtime:ci_ephemeral_session_pw@127.0.0.1:5432/caliber_test
+        run: |
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -f sql/migrations/004_auth_security_fixes.up.sql
+          python -m unittest tests.test_postgres_m004_fixes -v
+
+      - name: Roll back Migration 004 and re-verify Stage 4A suite
+        env:
+          PGPASSWORD: ci_ephemeral_migrator_pw
+          CALIBER_TEST_ADMIN_URL: postgresql://caliber_migrator:ci_ephemeral_migrator_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_RUNTIME_URL: postgresql://caliber_runtime:ci_ephemeral_runtime_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_VERIFIER_URL: postgresql://caliber_verifier_runtime:ci_ephemeral_verifier_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_SESSION_URL: postgresql://caliber_session_runtime:ci_ephemeral_session_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_MAILER_URL: postgresql://caliber_mailer_runtime:ci_ephemeral_mailer_pw@127.0.0.1:5432/caliber_test
+          CALIBER_TEST_MAINT_URL: postgresql://caliber_maintenance_runtime:ci_ephemeral_maint_pw@127.0.0.1:5432/caliber_test
+        run: |
+          psql -h 127.0.0.1 -U caliber_migrator -d caliber_test -v ON_ERROR_STOP=1 -f sql/migrations/004_auth_security_fixes.down.sql
+          python -m unittest tests.test_postgres_auth_hardening -v
+
       - name: Test Migration 003 rollback and Phase 3 suite
         env:
           PGPASSWORD: ci_ephemeral_migrator_pw
